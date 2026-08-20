@@ -1,0 +1,6 @@
+{
+  "name": "Desafio Secar em 20 Dias",
+  "description": "Página Oficial de Vendas de Alta Conversão do Método Manjaro Natural 25 Dias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
