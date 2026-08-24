@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import SmartImage from './SmartImage';
 
 interface TestimonialItem {
   id: string;
@@ -20,6 +21,19 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+
+  // Pre-load testimonial images on mount
+  useEffect(() => {
+    if (testimonials && testimonials.length > 0) {
+      testimonials.forEach((t) => {
+        const url = t.imageUrl || (t as any).beforeImage;
+        if (url) {
+          const img = new Image();
+          img.src = url;
+        }
+      });
+    }
+  }, [testimonials]);
 
   // Monitor the scroll position to update active index indicator dots dynamically
   const handleScroll = () => {
@@ -107,29 +121,28 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
         {testimonials.map((test, index) => (
           <div
             key={test.id}
-            className="w-full flex-shrink-0 snap-center px-4"
+            className="w-full flex-shrink-0 snap-center px-2 sm:px-4"
             style={{ width: '100%' }}
           >
             <div className="bg-white rounded-3xl border border-slate-150 shadow-xl overflow-hidden flex flex-col md:flex-row max-w-3xl mx-auto min-h-[460px] transform transition-all duration-300 hover:shadow-2xl">
               
               {/* IMAGE SLOT with Full Width / Height */}
-              <div className="md:w-1/2 w-full rlt h-[340px] md:h-[480px] bg-slate-100 flex items-center justify-center overflow-hidden relative select-none pointer-events-none">
-                <img
+              <div className="md:w-1/2 w-full rlt h-[340px] md:h-[480px] bg-slate-100 flex items-center justify-center overflow-hidden relative select-none">
+                <SmartImage
                   src={test.imageUrl || (test as any).beforeImage}
                   alt={test.name}
+                  eager={index === 0}
+                  containerClassName="w-full h-full"
                   className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
                 />
                 
                 {/* Visual badges over the image to highlight results */}
-                <div className="absolute top-4 left-4 bg-emerald-500 text-white font-extrabold text-xs sm:text-sm uppercase px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 select-none animate-bounce">
+                <div className="absolute top-4 left-4 bg-emerald-500 text-white font-extrabold text-xs sm:text-sm uppercase px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 select-none animate-bounce z-10">
                   <Sparkles className="w-3.5 h-3.5" />
                   {test.weightLost}
                 </div>
                 
-                <div className="absolute top-4 right-4 bg-slate-900/80 backdrop-blur-md text-white font-black text-[10px] uppercase px-2.5 py-1 rounded-md tracking-wider border border-white/10 select-none">
+                <div className="absolute top-4 right-4 bg-slate-900/80 backdrop-blur-md text-white font-black text-[10px] uppercase px-2.5 py-1 rounded-md tracking-wider border border-white/10 select-none z-10">
                   Antes & Depois Real ✓
                 </div>
               </div>
@@ -175,46 +188,37 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
         ))}
       </div>
 
-      {/* 🕹️ Left & Right Nav Buttons (visible only on hover on desktops for professional style) */}
+      {/* 🕹️ Left & Right Nav Buttons */}
       <button
         onClick={handlePrev}
-        className="absolute left-1/2 -translate-x-[220px] md:left-2 top-1/2 -translate-y-1/2 bg-slate-900 hover:bg-purple-600 text-white p-3 rounded-full shadow-2xl transition-all hover:scale-110 active:scale-95 z-20 pointer-events-auto flex items-center justify-center border border-slate-700 md:opacity-0 group-hover:opacity-100"
-        aria-label="Anterior"
+        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-5 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/90 text-white flex items-center justify-center shadow-2xl hover:bg-purple-600 transition-all border border-slate-700 active:scale-90 z-20"
+        aria-label="Depoimento anterior"
       >
-        <ChevronLeft className="w-5 h-5 stroke-[3]" />
+        <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
       </button>
 
       <button
         onClick={handleNext}
-        className="absolute right-1/2 translate-x-[220px] md:right-2 top-1/2 -translate-y-1/2 bg-slate-900 hover:bg-purple-600 text-white p-3 rounded-full shadow-2xl transition-all hover:scale-110 active:scale-95 z-20 pointer-events-auto flex items-center justify-center border border-slate-700 md:opacity-0 group-hover:opacity-100"
-        aria-label="Próximo"
+        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-5 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/90 text-white flex items-center justify-center shadow-2xl hover:bg-purple-600 transition-all border border-slate-700 active:scale-90 z-20"
+        aria-label="Próximo depoimento"
       >
-        <ChevronRight className="w-5 h-5 stroke-[3]" />
+        <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
       </button>
 
-      {/* 🧭 Swiper Helper Indicator (Mobile Hint) */}
-      <div className="text-center text-xs text-slate-400 font-medium flex items-center justify-center gap-1.5 mt-2">
-        <span className="inline-block animate-bounce">👈</span>
-        <span>Arraste para o lado para ver mais resultados</span>
-        <span className="inline-block animate-bounce">👉</span>
-      </div>
-
-      {/* 🎯 Dots Navigation Indicators */}
-      <div className="flex justify-center items-center gap-2.5 mt-4 z-20 relative">
+      {/* 🔘 Navigation indicator dots */}
+      <div className="flex justify-center items-center gap-2 mt-4">
         {testimonials.map((_, idx) => (
           <button
             key={idx}
             onClick={() => slideTo(idx)}
-            className={`h-2.5 rounded-full transition-all duration-300 ${
-              activeIdx === idx
-                ? 'w-7 bg-purple-600 shadow-md shadow-purple-200'
-                : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+            className={`h-2 rounded-full transition-all duration-300 ${
+              activeIdx === idx ? 'w-8 bg-purple-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
             }`}
-            aria-label={`Ir para slide ${idx + 1}`}
+            aria-label={`Ir para depoimento ${idx + 1}`}
           />
         ))}
       </div>
-      
+
     </div>
   );
 });

@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { LandingPageContent } from './types';
 import { defaultLandingContent } from './data/defaultData';
 import { getResolvedCheckoutUrl, buildCheckoutUrlWithUtms, redirectToCheckout } from './utils/checkout';
@@ -6,12 +6,13 @@ import Calculator from './components/Calculator';
 import ReviewSection from './components/ReviewSection';
 import FAQSection from './components/FAQSection';
 import LiveEditor from './components/LiveEditor';
-import ConfiraResultadosCarousel from './components/ConfiraResultadosCarousel';
+import ConfiraResultadosCarousel, { parseUrlAndEmoji } from './components/ConfiraResultadosCarousel';
 import MultiDeviceMockup from './components/MultiDeviceMockup';
 import TestimonialCarousel from './components/TestimonialCarousel';
 import { HeroCountdownBox, RibbonCountdownString, OfferCountdownCard } from './components/CountdownWidget';
 import LiveViewerWidget from './components/LiveViewerWidget';
 import OptimizedImage from './components/OptimizedImage';
+import SmartImage from './components/SmartImage';
 import CaktoCheckoutModal from './components/CaktoCheckoutModal';
 
 // @ts-ignore
@@ -74,6 +75,22 @@ export default function App() {
 
   const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
   const [isCaktoModalOpen, setIsCaktoModalOpen] = useState<boolean>(false);
+
+  // 🚀 Proactively preload all key landing page images into the browser cache
+  useEffect(() => {
+    const urlsToPreload: string[] = [
+      logoUrl,
+      'https://i.ibb.co/5gBC2xhM/IMG2SITE.png',
+      'https://i.ibb.co/tMwgqx7q/watsconv.png',
+      ...(content.resultsCarouselImages || []).map(img => parseUrlAndEmoji(img).baseUrl),
+      ...(content.testimonials || []).map(t => t.imageUrl || (t as any).beforeImage)
+    ].filter(Boolean);
+
+    urlsToPreload.forEach(url => {
+      const img = new Image();
+      img.src = url;
+    });
+  }, [content.resultsCarouselImages, content.testimonials]);
 
   // Save changes to localStorage
   const handleContentChange = useCallback((updated: LandingPageContent) => {
@@ -988,13 +1005,11 @@ export default function App() {
             Feedbacks
           </h2>
           <div className="relative inline-block overflow-hidden rounded-2xl shadow-2xl border border-slate-150 max-w-full hover:scale-[1.01] transition-all duration-300">
-            <img 
+            <SmartImage 
               src="https://i.ibb.co/tMwgqx7q/watsconv.png" 
               alt="WhatsApp Feedbacks do Método Manjaro Natural" 
-              className="w-full max-w-[720px] h-auto object-cover select-none rounded-2xl"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              decoding="async"
+              containerClassName="w-full max-w-[720px]"
+              className="w-full h-auto object-cover select-none rounded-2xl"
             />
           </div>
         </div>

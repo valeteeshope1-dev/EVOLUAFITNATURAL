@@ -1,5 +1,6 @@
 import React from 'react';
 import { Cpu, Smartphone, Tablet, Laptop, Sparkles, CheckCircle2, ShieldCheck, Award } from 'lucide-react';
+import SmartImage from './SmartImage';
 
 interface MultiDeviceMockupProps {
   imageUrl: string;
@@ -92,13 +93,11 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
                   </div>
                   {/* Direct screenshot content */}
                   <div className="w-full h-full bg-purple-900/10 rounded overflow-hidden">
-                    <img 
+                    <SmartImage 
                       src={imageUrl} 
                       alt="Notebook content" 
+                      containerClassName="w-full h-full"
                       className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
                     />
                   </div>
                 </div>

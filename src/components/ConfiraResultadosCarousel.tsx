@@ -1,5 +1,7 @@
-import React, { useState, useRef, TouchEvent, MouseEvent } from 'react';
-import { ChevronLeft, ChevronRight, ZoomIn, X, Plus, Trash2, Edit2 } from 'lucide-react';
+import React, { useState, useRef, useEffect, TouchEvent } from 'react';
+import { ChevronLeft, ChevronRight, ZoomIn, X } from 'lucide-react';
+import SmartImage from './SmartImage';
+import { getFastCdnImageUrl } from '../utils/imageOptimizer';
 
 export function parseUrlAndEmoji(imgStr: string) {
   if (!imgStr) return { baseUrl: '', emoji: '', x: 50, y: 20, size: 60 };
@@ -40,12 +42,26 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
 }: ConfiraResultadosCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [zoomImage, setZoomImage] = useState<string | null>(null);
-  const [editMode, setEditMode] = useState<boolean>(false);
-  const [tempUrl, setTempUrl] = useState<string>('');
   
   // Touch swipe handling
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
+
+  // 🚀 Proactive background preload of ALL carousel images on mount (both fast WebP CDN and raw URL)
+  useEffect(() => {
+    if (images && images.length > 0) {
+      images.forEach((imgUrl) => {
+        const { baseUrl } = parseUrlAndEmoji(imgUrl);
+        if (baseUrl) {
+          const fastUrl = getFastCdnImageUrl(baseUrl, 640);
+          const img1 = new Image();
+          img1.src = fastUrl;
+          const img2 = new Image();
+          img2.src = baseUrl;
+        }
+      });
+    }
+  }, [images]);
 
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -67,10 +83,10 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
     if (!touchStartX.current || !touchEndX.current) return;
     const diff = touchStartX.current - touchEndX.current;
     
-    // Threshold for swipe detection (50px)
-    if (diff > 50) {
+    // Threshold for swipe detection (40px)
+    if (diff > 40) {
       nextSlide();
-    } else if (diff < -50) {
+    } else if (diff < -40) {
       prevSlide();
     }
     touchStartX.current = null;
@@ -96,75 +112,49 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
 
   const visibleSlots = getVisibleSlots();
 
-  // Add/Delete slot utilities for extreme efficiency
-  const addSlot = () => {
-    if (!tempUrl.trim()) return;
-    const updated = [...images, tempUrl.trim()];
-    onChange?.(updated);
-    setTempUrl('');
-    setCurrentIndex(updated.length - 1);
-  };
-
-  const removeSlot = (indexToRemove: number) => {
-    if (images.length <= 1) {
-      alert("Você deve ter pelo menos 1 imagem de resultado no carrossel.");
-      return;
-    }
-    const updated = images.filter((_, idx) => idx !== indexToRemove);
-    onChange?.(updated);
-    setCurrentIndex(Math.max(0, indexToRemove - 1));
-  };
-
-  const editSlot = (index: number, newUrl: string) => {
-    if (!newUrl.trim()) return;
-    const updated = [...images];
-    updated[index] = newUrl.trim();
-    onChange?.(updated);
-  };
-
   return (
     <div id={`results-carousel-container-${id}`} className="w-full relative">
       
       {/* 🚀 Dynamic Multiple-Slot Side-by-Side Viewport */}
-      <div className="relative max-w-6xl mx-auto px-4 md:px-12 group">
-             {/* Navigation Wrapper Grid with Side Arrows */}
-        <div className="relative flex items-center justify-between gap-2 md:gap-4 select-none">
+      <div className="relative max-w-6xl mx-auto px-2 sm:px-4 md:px-12 group">
+        {/* Navigation Wrapper Grid with Side Arrows */}
+        <div className="relative flex items-center justify-between gap-1.5 sm:gap-2 md:gap-4 select-none">
           
           {/* Left Arrow Button */}
           <button
             onClick={prevSlide}
-            className="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-purple-600 text-white border border-slate-800 hover:border-purple-500 transition-all flex items-center justify-center shadow-xl active:scale-90"
+            className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-purple-600 text-white border border-slate-800 hover:border-purple-500 transition-all flex items-center justify-center shadow-xl active:scale-90 z-20"
             aria-label="Resultado anterior"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6" />
           </button>
 
           {/* Slots container row */}
           <div 
-            className="flex-grow grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 bg-slate-50 p-3 rounded-3xl border border-slate-200/60"
+            className="flex-grow grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 bg-slate-900/60 p-2 sm:p-3 rounded-2.5xl sm:rounded-3xl border border-slate-800 backdrop-blur-md"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
           >
-            {visibleSlots.map((slot, index) => {
+            {visibleSlots.map((slot) => {
               const { baseUrl, emoji, x, y, size } = parseUrlAndEmoji(slot.url);
               return (
                 <div 
-                  key={slot.originalIndex}
-                  className={`relative aspect-[3/4.5] bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/40 cursor-zoom-in group/img ${
+                  key={`${slot.originalIndex}-${currentIndex}`}
+                  className={`relative aspect-[3/4.5] bg-slate-950 rounded-2xl border border-slate-800 shadow-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/50 cursor-zoom-in group/img ${
                     slot.isSecondary ? 'hidden sm:block' : ''
                   } ${
                     slot.isTertiary ? 'hidden md:block' : ''
                   }`}
                   onClick={() => setZoomImage(slot.url)}
                 >
-                  <img 
-                    src={baseUrl} 
-                    alt={`Resultado do Aluno ${slot.originalIndex + 1}`} 
+                  {/* Smart Image Loader with CDN Acceleration */}
+                  <SmartImage
+                    src={baseUrl}
+                    alt={`Resultado do Aluno ${slot.originalIndex + 1}`}
+                    eager={true}
+                    containerClassName="w-full h-full bg-slate-950"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-103"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
                   />
                   
                   {/* Floating Face-Covering Emoji */}
@@ -184,15 +174,15 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
                   )}
                   
                   {/* Visual Overlay Cover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/5 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10 pointer-events-none z-5" />
                   
                   {/* Small indicator inside slot card */}
-                  <span className="absolute left-3 bottom-3 bg-purple-600/95 border border-purple-500/30 text-white font-extrabold text-[9px] uppercase px-2 py-0.5 rounded-md tracking-wider">
+                  <span className="absolute left-2.5 sm:left-3 bottom-2.5 sm:bottom-3 bg-purple-600/95 border border-purple-500/40 text-white font-extrabold text-[9px] uppercase px-2 py-0.5 rounded-md tracking-wider z-10 shadow-md">
                     Caso {slot.originalIndex + 1}
                   </span>
 
                   {/* Micro zoom prompt */}
-                  <span className="absolute right-3 bottom-3 bg-slate-950/80 px-2 py-0.5 rounded-md text-[9px] text-slate-400 group-hover/img:text-white transition-colors duration-150 flex items-center gap-0.5 border border-slate-800">
+                  <span className="absolute right-2.5 sm:right-3 bottom-2.5 sm:bottom-3 bg-slate-950/90 px-2 py-0.5 rounded-md text-[9px] text-slate-300 group-hover/img:text-white transition-colors duration-150 flex items-center gap-0.5 border border-slate-800 z-10">
                     <ZoomIn className="w-3 h-3" /> Ampliar
                   </span>
                 </div>
@@ -203,28 +193,28 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
           {/* Right Arrow Button */}
           <button
             onClick={nextSlide}
-            className="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-purple-600 text-white border border-slate-800 hover:border-purple-500 transition-all flex items-center justify-center shadow-xl active:scale-90"
+            className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-purple-600 text-white border border-slate-800 hover:border-purple-500 transition-all flex items-center justify-center shadow-xl active:scale-90 z-20"
             aria-label="Próximo resultado"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6" />
           </button>
 
         </div>
 
         {/* Carousel indicators showing progress count */}
-        <div className="flex items-center justify-center gap-2 mt-6">
+        <div className="flex items-center justify-center gap-2 mt-4 sm:mt-6">
           {images.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrentIndex(idx)}
-              className={`h-2 transition-all rounded-full ${currentIndex === idx ? 'w-6 bg-purple-500' : 'w-2 bg-slate-300 hover:bg-slate-400'}`}
+              className={`h-2 transition-all rounded-full ${currentIndex === idx ? 'w-6 bg-purple-500 shadow-sm shadow-purple-500/50' : 'w-2 bg-slate-700 hover:bg-slate-600'}`}
               aria-label={`Ir para resultado ${idx + 1}`}
             />
           ))}
         </div>
       </div>
 
-      {/* 🔍 MAGNIFICENT CUSTOM LIGHTBOX WINDOW (ZOOM POPUP) */}
+      {/* 🔍 CUSTOM LIGHTBOX WINDOW (ZOOM POPUP) */}
       {zoomImage && (() => {
         const { baseUrl, emoji, x, y, size } = parseUrlAndEmoji(zoomImage);
         return (
@@ -232,7 +222,7 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
             className="fixed inset-0 bg-black/95 z-55 flex items-center justify-center p-4 cursor-zoom-out animate-fadeIn transition-all"
             onClick={() => setZoomImage(null)}
           >
-            {/* Close button button */}
+            {/* Close button */}
             <button 
               onClick={() => setZoomImage(null)}
               className="absolute top-4 right-4 p-2.5 rounded-full bg-slate-900 border border-slate-800 text-white hover:text-red-400 transition-colors shadow-2xl hover:scale-105"
@@ -242,11 +232,11 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
             
             <div className="max-w-4xl max-h-[90vh] w-full h-full flex flex-col justify-center items-center relative" onClick={(e) => e.stopPropagation()}>
               <div className="relative max-w-full max-h-[80vh] flex items-center justify-center">
-                <img 
+                <SmartImage 
                   src={baseUrl} 
                   alt="Resultado do Aluno em Alta Resolução" 
+                  eager={true}
                   className="max-w-full max-h-full object-contain rounded-lg shadow-2xl border border-white/5 bg-slate-950" 
-                  referrerPolicy="no-referrer"
                 />
                 
                 {/* Scaled/Responsive zooming emoji overlay */}
