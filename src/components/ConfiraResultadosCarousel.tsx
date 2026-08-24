@@ -131,7 +131,7 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
 
           {/* Slots container row */}
           <div 
-            className="flex-grow grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 bg-slate-900/60 p-2 sm:p-3 rounded-2.5xl sm:rounded-3xl border border-slate-800 backdrop-blur-md"
+            className="flex-grow grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 p-0 sm:p-2"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -141,7 +141,7 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
               return (
                 <div 
                   key={`${slot.originalIndex}-${currentIndex}`}
-                  className={`relative aspect-[3/4.5] bg-slate-950 rounded-2xl border border-slate-800 shadow-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/50 cursor-zoom-in group/img ${
+                  className={`relative aspect-[3/4.5] bg-transparent rounded-2xl shadow-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 cursor-zoom-in group/img ${
                     slot.isSecondary ? 'hidden sm:block' : ''
                   } ${
                     slot.isTertiary ? 'hidden md:block' : ''
@@ -153,8 +153,8 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
                     src={baseUrl}
                     alt={`Resultado do Aluno ${slot.originalIndex + 1}`}
                     eager={true}
-                    containerClassName="w-full h-full bg-slate-950"
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-103"
+                    containerClassName="w-full h-full bg-slate-900 rounded-2xl"
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-103 rounded-2xl"
                   />
                   
                   {/* Floating Face-Covering Emoji */}

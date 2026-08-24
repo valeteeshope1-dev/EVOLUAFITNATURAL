@@ -250,53 +250,15 @@ export default function App() {
 
 
 
-      {/* Beautiful High-Converting Premium Navigation Bar with user logo slot */}
-      <nav className="bg-slate-950 border-b border-slate-900 py-4 px-4 sm:px-6 md:px-8 relative z-20">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            {/* Elegant Logo Image */}
-            <div className="w-11 h-11 rounded-full overflow-hidden border border-white/20 bg-white flex items-center justify-center shadow-lg transition-transform duration-300 hover:scale-105">
-              <img 
-                src={logoUrl} 
-                alt="Logo Método Manjaro Natural" 
-                className="w-full h-full object-cover scale-[1.05]"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <div>
-              <span className="font-extrabold text-base tracking-widest text-white uppercase text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-purple-400 block sm:inline">
-                MÉTODO MANJARO
-              </span>
-              <span className="text-[10px] block font-mono text-purple-400 tracking-widest font-black uppercase">
-                NATURAL 25 DIAS
-              </span>
-            </div>
-          </div>
-          <div className="hidden sm:flex items-center gap-5 text-xs text-slate-400 font-semibold tracking-wide">
-            <a href="#problemas" className="hover:text-white transition-colors">O Problema</a>
-            <a href="#apresentacao" className="hover:text-white transition-colors">O Método</a>
-            <a href="#beneficios" className="hover:text-white transition-colors">Benefícios</a>
-            <a href="#bonus" className="hover:text-white transition-colors">Bônus VIP</a>
-            <a href="#faq" className="hover:text-white transition-colors">Perguntas</a>
-          </div>
-          <a
-            href="#oferta"
-            className="bg-purple-600 hover:bg-purple-700 text-white text-[11px] sm:text-xs font-black uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all shadow-md active:scale-95"
-          >
-            Quero Começar
-          </a>
-        </div>
-      </nav>
+
 
       {/* Primary Hero Presentation */}
-      <header id="masthead" className="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-8 pb-14 sm:pt-12 sm:pb-24 px-4 md:px-8 border-b border-slate-900 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/15 via-slate-950/40 to-slate-950 pointer-events-none"></div>
-        
+      <header id="masthead" className="bg-white text-slate-900 pt-8 pb-14 sm:pt-12 sm:pb-24 px-4 md:px-8 border-b border-slate-200 relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           
           {/* Real-time page viewers badge - Aligned Right */}
           <div className="flex justify-end mb-6">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[#131d24] border border-emerald-500/30 rounded-full shadow-inner shadow-black/80">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-slate-900 border border-emerald-500/30 rounded-full shadow-inner">
               {/* Pulsing online indicator dot */}
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#04b064] opacity-75"></span>
@@ -311,28 +273,28 @@ export default function App() {
           <div className="text-center space-y-4 sm:space-y-6">
             
             {/* Logo badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-950/40 rounded-full border border-purple-500/25 shadow-inner">
-            <Flame className="w-3.5 h-3.5 text-purple-400 animate-pulse" />
-            <span className="text-[9px] sm:text-xs font-extrabold tracking-widest text-purple-400 uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 rounded-full border border-purple-200 shadow-sm">
+            <Flame className="w-3.5 h-3.5 text-purple-600 animate-pulse" />
+            <span className="text-[9px] sm:text-xs font-extrabold tracking-widest text-purple-700 uppercase">
               {content.headlineHighlight} • De R$89,90 por apenas R$19,90
             </span>
           </div>
 
           {/* Epic Main Headline Copy */}
-          <h1 id="headline-main" className="text-2xl sm:text-3.5xl md:text-5xl lg:text-5.5xl font-black tracking-tight leading-tight uppercase text-white">
+          <h1 id="headline-main" className="text-2xl sm:text-3.5xl md:text-5xl lg:text-5.5xl font-black tracking-tight leading-tight uppercase text-slate-900">
             {content.headlineMain}
           </h1>
 
           {/* Subheadline hook */}
-          <p id="headline-sub" className="text-slate-300 text-xs sm:text-sm md:text-lg font-normal leading-relaxed max-w-3xl mx-auto">
+          <p id="headline-sub" className="text-slate-700 text-xs sm:text-sm md:text-lg font-normal leading-relaxed max-w-3xl mx-auto">
             {content.subheadline}
           </p>
           {/* Trust points underneath headline */}
-          <div id="vsl-trustpoints" className="pt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-slate-400 text-[10px] sm:text-xs text-center border-t border-slate-800/60 max-w-3xl mx-auto">
-            <span className="flex items-center justify-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-purple-400" /> Acesso Seguro SSL</span>
-            <span className="flex items-center justify-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-purple-400" /> Método Natural</span>
-            <span className="flex items-center justify-center gap-1.5"><Lock className="w-3.5 h-3.5 text-purple-400" /> Privacidade Protegida</span>
-            <span className="flex items-center justify-center gap-1.5"><FileCheck2 className="w-3.5 h-3.5 text-purple-400" /> Compra Garantida</span>
+          <div id="vsl-trustpoints" className="pt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-slate-600 text-[10px] sm:text-xs text-center border-t border-slate-200 max-w-3xl mx-auto font-medium">
+            <span className="flex items-center justify-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-purple-600" /> Acesso Seguro SSL</span>
+            <span className="flex items-center justify-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-purple-600" /> Método Natural</span>
+            <span className="flex items-center justify-center gap-1.5"><Lock className="w-3.5 h-3.5 text-purple-600" /> Privacidade Protegida</span>
+            <span className="flex items-center justify-center gap-1.5"><FileCheck2 className="w-3.5 h-3.5 text-purple-600" /> Compra Garantida</span>
           </div>
 
           {/* Simple CTA underneath VSL (Replicating exact pricing style from the user image) */}
