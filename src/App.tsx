@@ -95,8 +95,12 @@ export default function App() {
             parsed.headlineHighlight = "PROTOCOLO NATURAL DE 25 DIAS";
             updated = true;
           }
-          if (parsed.headlineMain && parsed.headlineMain.includes("Perca Até 10kg")) {
-            parsed.headlineMain = "DESBLOQUEIE A QUEIMA NATURAL DE GORDURA EM 25 DIAS";
+          if (parsed.headlineMain && (parsed.headlineMain.includes("Perca Até 10kg") || parsed.headlineMain.includes("DESBLOQUEIE A QUEIMA"))) {
+            parsed.headlineMain = "O FREIO INVISÍVEL QUE IMPEDE SEU CORPO DE QUEIMAR GORDURA EM 7 DIAS";
+            updated = true;
+          }
+          if (parsed.subheadline && parsed.subheadline.includes("O FREIO INVISÍVEL")) {
+            parsed.subheadline = "Descubra o protocolo que está ajudando milhares de pessoas a reduzirem medidas, controlarem a fome e acelerarem seus resultados sem dietas extremas.";
             updated = true;
           }
           if (updated) {
@@ -402,24 +406,47 @@ export default function App() {
             </div>
 
             {/* Epic Main Headline Copy */}
-            <h1 id="headline-main" className="text-2xl sm:text-3.5xl md:text-5xl lg:text-5.5xl font-black tracking-tight leading-[1.14] uppercase text-slate-900 max-w-3xl mx-auto">
-              {content.headlineMain === "DESBLOQUEIE A QUEIMA NATURAL DE GORDURA EM 25 DIAS" ? (
-                <>
-                  DESBLOQUEIE A QUEIMA<br /> NATURAL DE GORDURA EM <span className="text-[#009b4d] font-black">25 DIAS</span>
-                </>
-              ) : content.headlineMain.includes("25 DIAS") ? (
-                <>
-                  {content.headlineMain.replace("25 DIAS", "").trim()} <span className="text-[#009b4d] font-black">25 DIAS</span>
-                </>
-              ) : (
-                content.headlineMain
-              )}
+            <h1 id="headline-main" className="text-2xl sm:text-3.5xl md:text-5xl lg:text-5.5xl font-black tracking-tight leading-[1.18] uppercase text-slate-900 max-w-3xl mx-auto">
+              O <span className="text-[#009b4d] font-black underline decoration-[#009b4d]/30 underline-offset-4">FREIO INVISÍVEL</span> QUE IMPEDE SEU CORPO DE QUEIMAR GORDURA EM <span className="text-[#009b4d] font-black whitespace-nowrap">7 DIAS</span>
             </h1>
 
           {/* Subheadline hook */}
           <p id="headline-sub" className="text-slate-700 text-xs sm:text-sm md:text-lg font-normal leading-relaxed max-w-3xl mx-auto">
             {content.subheadline}
           </p>
+
+          {/* 📸 Duas Imagens Lado a Lado Abaixo de Dietas Extremas */}
+          <div id="hero-featured-images" className="py-2 max-w-2xl mx-auto">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 items-center justify-center">
+              <div className="relative group overflow-hidden rounded-2xl border-2 border-emerald-100/80 shadow-md hover:shadow-xl bg-white transition-all duration-300 hover:scale-[1.02]">
+                <img 
+                  src="https://i.ibb.co/xSPsLf8z/imgem-site1.png" 
+                  alt="Protocolo Manjaro Natural - Benefício 1" 
+                  className="w-full h-auto object-cover rounded-xl"
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="relative group overflow-hidden rounded-2xl border-2 border-emerald-100/80 shadow-md hover:shadow-xl bg-white transition-all duration-300 hover:scale-[1.02]">
+                <img 
+                  src="https://i.ibb.co/qLJ4zBnm/image-3site.png" 
+                  alt="Protocolo Manjaro Natural - Benefício 2" 
+                  className="w-full h-auto object-cover rounded-xl"
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            {/* 📏 Legenda Simples e Direta */}
+            <div className="mt-3.5 flex items-center justify-center">
+              <p className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-slate-800 shadow-sm">
+                <Flame className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>Em 7 dias menos <span className="text-emerald-700 font-extrabold">-3 a -5 cm</span> de cintura</span>
+              </p>
+            </div>
+          </div>
+
           {/* Trust points underneath headline */}
           <div id="vsl-trustpoints" className="pt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-slate-600 text-[10px] sm:text-xs text-center border-t border-slate-200 max-w-3xl mx-auto font-medium">
             <span className="flex items-center justify-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Acesso Seguro SSL</span>

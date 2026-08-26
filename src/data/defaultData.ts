@@ -12,7 +12,7 @@ export const defaultLandingContent: LandingPageContent = {
   notificationText: "OFERTA DE LANÇAMENTO • DE R$89,90 POR APENAS R$19,90",
   showNotification: true,
   headlineHighlight: "PROTOCOLO NATURAL DE 25 DIAS",
-  headlineMain: "DESBLOQUEIE A QUEIMA NATURAL DE GORDURA EM 25 DIAS",
+  headlineMain: "O FREIO INVISÍVEL QUE IMPEDE SEU CORPO DE QUEIMAR GORDURA EM 7 DIAS",
   subheadline: "Descubra o protocolo que está ajudando milhares de pessoas a reduzirem medidas, controlarem a fome e acelerarem seus resultados sem dietas extremas.",
   
   vslTitle: "Como o Método Manjaro Natural funciona para desinflamar e derreter gordura em 25 dias",
