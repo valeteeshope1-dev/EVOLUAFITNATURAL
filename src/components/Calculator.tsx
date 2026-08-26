@@ -40,11 +40,11 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
   const avgLoss = (currentWeight - (simulationData[24]?.weight || targetWeight)).toFixed(1);
 
   return (
-    <div id={`calc-box-${id}`} className="bg-slate-900 text-white rounded-xl sm:rounded-3xl p-3 sm:p-6 md:p-8 shadow-2xl relative overflow-hidden border border-purple-500/20">
-      <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl"></div>
+    <div id={`calc-box-${id}`} className="bg-slate-900 text-white rounded-xl sm:rounded-3xl p-3 sm:p-6 md:p-8 shadow-2xl relative overflow-hidden border border-emerald-500/20">
+      <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl"></div>
       
       <div className="flex items-center gap-1.5 sm:gap-3 mb-3 sm:mb-6">
-        <div className="p-1.5 sm:p-3 bg-purple-500/20 rounded-lg sm:rounded-2xl text-purple-400 shrink-0">
+        <div className="p-1.5 sm:p-3 bg-emerald-500/20 rounded-lg sm:rounded-2xl text-emerald-400 shrink-0">
           <CalcIcon className="w-4 h-4 sm:w-6 sm:h-6" />
         </div>
         <div>
@@ -65,7 +65,7 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
                 const val = parseFloat(e.target.value);
                 if (val > 0) setCurrentWeight(val);
               }}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg sm:rounded-xl px-2 py-1.5 sm:px-4 sm:py-3 text-xs sm:text-lg text-white font-bold focus:outline-none focus:border-purple-500 transition-colors"
+              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg sm:rounded-xl px-2 py-1.5 sm:px-4 sm:py-3 text-xs sm:text-lg text-white font-bold focus:outline-none focus:border-emerald-500 transition-colors"
             />
           </div>
         </div>
@@ -81,7 +81,7 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
                 const val = parseFloat(e.target.value);
                 if (val > 0) setTargetWeight(val);
               }}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg sm:rounded-xl px-2 py-1.5 sm:px-4 sm:py-3 text-xs sm:text-lg text-white font-bold focus:outline-none focus:border-purple-500 transition-colors"
+              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg sm:rounded-xl px-2 py-1.5 sm:px-4 sm:py-3 text-xs sm:text-lg text-white font-bold focus:outline-none focus:border-emerald-500 transition-colors"
             />
           </div>
         </div>
@@ -97,7 +97,7 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
                 const val = parseFloat(e.target.value);
                 if (val > 0) setHeight(val);
               }}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg sm:rounded-xl px-2 py-1.5 sm:px-4 sm:py-3 text-xs sm:text-lg text-white font-bold focus:outline-none focus:border-purple-500 transition-colors"
+              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg sm:rounded-xl px-2 py-1.5 sm:px-4 sm:py-3 text-xs sm:text-lg text-white font-bold focus:outline-none focus:border-emerald-500 transition-colors"
             />
           </div>
         </div>
@@ -106,10 +106,10 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
       <button
         id="btn-simulate-loss"
         onClick={handleCalculate}
-        className="w-full bg-purple-600 hover:bg-purple-700 text-white font-extrabold py-2 sm:py-3.5 px-3 sm:px-6 rounded-lg sm:rounded-2xl flex items-center justify-center gap-1 sm:gap-2 text-[10px] sm:text-base transition-all shadow-lg hover:shadow-purple-500/20 active:scale-95 duration-150"
+        className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2 sm:py-3.5 px-3 sm:px-6 rounded-lg sm:rounded-2xl flex items-center justify-center gap-1 sm:gap-2 text-[10px] sm:text-base transition-all shadow-lg hover:shadow-emerald-500/20 active:scale-95 duration-150 cursor-pointer"
       >
         <Sparkles className="w-3.5 h-3.5 sm:w-5 sm:h-5 fill-current animate-pulse shrink-0" />
-        Visualizar Minha Trajetória de 20 Dias
+        Visualizar Minha Trajetória de 25 Dias
       </button>
 
       {/* Interactive Simulation Results */}
@@ -119,8 +119,8 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
             
             {/* Numeric Indicators */}
             <div className="space-y-2 flex flex-col justify-between">
-              <h4 className="text-purple-400 font-extrabold text-[8px] sm:text-xs uppercase tracking-wider flex items-center gap-1">
-                <span className="w-1 h-1 bg-purple-400 rounded-full animate-ping shrink-0"></span>
+              <h4 className="text-emerald-400 font-extrabold text-[8px] sm:text-xs uppercase tracking-wider flex items-center gap-1">
+                <span className="w-1 h-1 bg-emerald-400 rounded-full animate-ping shrink-0"></span>
                 Diagnóstico Estimado:
               </h4>
 
@@ -130,17 +130,17 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
                 </div>
                 <div>
                   <div className="text-slate-400 text-[7.5px] sm:text-xs font-medium leading-none">Previsão de perda</div>
-                  <div className="text-[10px] sm:text-xl font-bold text-white mt-0.5 sm:mt-1">-{avgLoss} kg <span className="text-[8px] sm:text-xs text-slate-400 font-normal">/ 20d</span></div>
+                  <div className="text-[10px] sm:text-xl font-bold text-white mt-0.5 sm:mt-1">-{avgLoss} kg <span className="text-[8px] sm:text-xs text-slate-400 font-normal">/ 25d</span></div>
                 </div>
               </div>
 
               <div className="bg-slate-800/50 rounded-lg sm:rounded-2xl p-1.5 sm:p-4 border border-slate-700 flex items-center gap-1.5 sm:gap-4 flex-1">
-                <div className="p-1 sm:p-3 bg-blue-500/10 rounded-md sm:rounded-xl text-blue-400 shrink-0">
+                <div className="p-1 sm:p-3 bg-emerald-500/10 rounded-md sm:rounded-xl text-emerald-400 shrink-0">
                   <Droplet className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
                 </div>
                 <div>
                   <div className="text-slate-400 text-[7.5px] sm:text-xs font-medium leading-none">Água Recomendada</div>
-                  <div className="text-[10px] sm:text-xl font-bold text-blue-400 mt-0.5 sm:mt-1">{waterIntake}L <span className="text-[8px] sm:text-xs text-slate-400 font-normal">/ dia</span></div>
+                  <div className="text-[10px] sm:text-xl font-bold text-emerald-400 mt-0.5 sm:mt-1">{waterIntake}L <span className="text-[8px] sm:text-xs text-slate-400 font-normal">/ dia</span></div>
                 </div>
               </div>
             </div>
@@ -154,8 +154,8 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
               
               {/* Responsive SVG Chart */}
               <div className="h-16 sm:h-36 w-full mt-1 flex items-end justify-between px-0.5">
-                {simulationData.filter((_, idx) => idx % 2 === 0 || idx === 19).map((step, i) => {
-                  const maxDiff = currentWeight - simulationData[19].weight;
+                {simulationData.filter((_, idx) => idx % 2 === 0 || idx === 24).map((step, i) => {
+                  const maxDiff = currentWeight - (simulationData[24]?.weight || targetWeight);
                   const currentDiff = currentWeight - step.weight;
                   const ratio = maxDiff > 0 ? currentDiff / maxDiff : 0.5;
                   // Calculate dynamic heights (from 20% to 100%)
@@ -170,7 +170,7 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
                       
                       {/* Bar Fill */}
                       <div 
-                        className="w-full bg-purple-500/20 hover:bg-purple-500/40 rounded-t border-t border-purple-400/50 transition-all duration-500 cursor-help"
+                        className="w-full bg-emerald-500/20 hover:bg-emerald-500/40 rounded-t border-t border-emerald-400/50 transition-all duration-500 cursor-help"
                         style={{ height: `${heightPercent}%` }}
                       ></div>
                       
@@ -183,15 +183,15 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
 
               <div className="flex justify-between items-center text-[7px] sm:text-[10px] text-slate-400 pt-1 border-t border-slate-800/80 font-mono leading-none">
                 <span>Ini: {currentWeight}kg</span>
-                <span className="text-purple-400">Fim: {simulationData[19]?.weight}kg</span>
+                <span className="text-emerald-400">Fim: {simulationData[24]?.weight}kg</span>
               </div>
             </div>
 
           </div>
 
-          <div className="mt-3 sm:mt-6 p-2 sm:p-4 bg-purple-500/10 border border-purple-500/20 rounded-lg sm:rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4">
+          <div className="mt-3 sm:mt-6 p-2 sm:p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg sm:rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4">
             <div className="flex items-center gap-1.5 sm:gap-3">
-              <UserCheck className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-purple-400 flex-shrink-0" />
+              <UserCheck className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-emerald-400 flex-shrink-0" />
               <div className="text-[9px] sm:text-sm text-slate-200">
                 Livre de riscos. Perfil compatível para perder <strong className="text-white">{avgLoss} kg</strong>.
               </div>
@@ -199,7 +199,7 @@ export const Calculator = React.memo(function Calculator({ id, checkoutUrl }: Ca
             
             <a 
               href={checkoutUrl}
-              className="w-full sm:w-auto bg-purple-500 hover:bg-purple-600 text-white font-extrabold text-[9px] sm:text-xs uppercase px-3 py-2 rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-all whitespace-nowrap shadow-md"
+              className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-[9px] sm:text-xs uppercase px-3 py-2 rounded-lg sm:rounded-xl flex items-center justify-center gap-1 transition-all whitespace-nowrap shadow-md cursor-pointer"
             >
               Começar Agora <ArrowRight className="w-3.5 h-3.5" />
             </a>

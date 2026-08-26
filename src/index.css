@@ -58,6 +58,17 @@ html, body {
   }
 }
 
+@keyframes pulse-emerald {
+  0%, 100% {
+    transform: translateZ(0) scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    transform: translateZ(0) scale(1.03);
+    box-shadow: 0 0 18px 6px rgba(16, 185, 129, 0.4);
+  }
+}
+
 .animate-pulse-gold {
   animation: pulse-gold 2s infinite ease-in-out;
   will-change: transform, box-shadow;
@@ -70,6 +81,11 @@ html, body {
 
 .animate-pulse-purple {
   animation: pulse-purple 2s infinite ease-in-out;
+  will-change: transform, box-shadow;
+}
+
+.animate-pulse-emerald {
+  animation: pulse-emerald 2s infinite ease-in-out;
   will-change: transform, box-shadow;
 }
 

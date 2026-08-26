@@ -166,7 +166,7 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
                   </p>
 
                   <div className="relative">
-                    <span className="absolute -top-4 -left-2 text-6xl text-purple-200 font-serif select-none pointer-events-none opacity-40">“</span>
+                    <span className="absolute -top-4 -left-2 text-6xl text-emerald-200 font-serif select-none pointer-events-none opacity-40">“</span>
                     <p className="text-slate-600 text-sm md:text-base leading-relaxed italic relative z-10 pt-2 font-medium">
                       "{test.body}"
                     </p>
@@ -177,7 +177,7 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
                   <span className="flex items-center gap-1 font-mono uppercase tracking-widest text-[10px]">
                     🛡️ Método Manjaro Natural
                   </span>
-                  <span className="text-gradient font-black uppercase tracking-wider text-[10px] text-purple-600">
+                  <span className="text-gradient font-black uppercase tracking-wider text-[10px] text-emerald-600">
                     Resultado Verificado
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
       {/* 🕹️ Left & Right Nav Buttons */}
       <button
         onClick={handlePrev}
-        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-5 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/90 text-white flex items-center justify-center shadow-2xl hover:bg-purple-600 transition-all border border-slate-700 active:scale-90 z-20"
+        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-5 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/90 text-white flex items-center justify-center shadow-2xl hover:bg-emerald-600 transition-all border border-slate-700 active:scale-90 z-20 cursor-pointer"
         aria-label="Depoimento anterior"
       >
         <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
@@ -199,7 +199,7 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
 
       <button
         onClick={handleNext}
-        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-5 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/90 text-white flex items-center justify-center shadow-2xl hover:bg-purple-600 transition-all border border-slate-700 active:scale-90 z-20"
+        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-5 w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-900/90 text-white flex items-center justify-center shadow-2xl hover:bg-emerald-600 transition-all border border-slate-700 active:scale-90 z-20 cursor-pointer"
         aria-label="Próximo depoimento"
       >
         <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
@@ -211,8 +211,8 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
           <button
             key={idx}
             onClick={() => slideTo(idx)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              activeIdx === idx ? 'w-8 bg-purple-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
+            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+              activeIdx === idx ? 'w-8 bg-emerald-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
             }`}
             aria-label={`Ir para depoimento ${idx + 1}`}
           />

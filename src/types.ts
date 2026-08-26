@@ -9,6 +9,9 @@ export interface BonusItem {
   title: string;
   description: string;
   originalPrice: number;
+  coverImage?: string;
+  badgeText?: string;
+  category?: string;
 }
 
 export interface TestimonialItem {
@@ -88,7 +91,7 @@ export interface LandingPageContent {
   facebookComments: FacebookComment[];
   faqs: FAQItem[];
 
-  primaryColor: 'purple' | 'rose' | 'crimson' | 'indigo' | 'amber';
+  primaryColor: 'emerald' | 'purple' | 'rose' | 'crimson' | 'indigo' | 'amber';
   resultsCarouselImages?: string[];
   caktoConfig?: CaktoConfig;
 }

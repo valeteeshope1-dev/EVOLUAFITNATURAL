@@ -84,7 +84,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
       {!isLoaded && !hasError && (
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 animate-pulse flex flex-col items-center justify-center text-slate-400">
           <div className="p-2.5 bg-slate-800/80 rounded-full shadow-lg mb-1.5 backdrop-blur-sm border border-slate-700">
-            <Loader2 className="w-5 h-5 text-purple-400 animate-spin" />
+            <Loader2 className="w-5 h-5 text-emerald-400 animate-spin" />
           </div>
           <span className="text-[10px] font-semibold text-slate-400 tracking-wider uppercase font-mono">
             Carregando foto...
@@ -95,11 +95,11 @@ export const SmartImage: React.FC<SmartImageProps> = ({
       {/* ⚠️ Graceful Error Fallback with Retry */}
       {hasError && (
         <div className="absolute inset-0 z-0 bg-slate-900 flex flex-col items-center justify-center text-slate-400 p-4 text-center">
-          <ImageIcon className="w-8 h-8 text-purple-400/60 mb-2" />
+          <ImageIcon className="w-8 h-8 text-emerald-400/60 mb-2" />
           <span className="text-xs text-slate-300 font-medium mb-2">Resultado Real do Aluno</span>
           <button
             onClick={handleRetry}
-            className="inline-flex items-center gap-1 text-[11px] bg-purple-600/80 hover:bg-purple-600 text-white px-2.5 py-1 rounded-md transition-colors"
+            className="inline-flex items-center gap-1 text-[11px] bg-emerald-600/80 hover:bg-emerald-600 text-white px-2.5 py-1 rounded-md transition-colors"
           >
             <RefreshCw className="w-3 h-3" /> Recarregar
           </button>

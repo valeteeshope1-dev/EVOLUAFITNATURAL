@@ -300,7 +300,7 @@ export const CaktoCheckoutModal: React.FC<CaktoCheckoutModalProps> = ({
                     <Zap className="w-3 h-3 text-yellow-400 shrink-0" /> Pix Imediato
                   </div>
                   <div className="flex items-center justify-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-purple-400 shrink-0" /> 7 Dias Garantia
+                    <ShieldCheck className="w-3 h-3 text-emerald-400 shrink-0" /> 7 Dias Garantia
                   </div>
                   <div className="flex items-center justify-center gap-1">
                     <Sparkles className="w-3 h-3 text-teal-400 shrink-0" /> Cakto Oficial

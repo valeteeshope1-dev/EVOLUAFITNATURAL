@@ -1,28 +1,32 @@
 import React from 'react';
 import { Cpu, Smartphone, Tablet, Laptop, Sparkles, CheckCircle2, ShieldCheck, Award } from 'lucide-react';
 import SmartImage from './SmartImage';
+// @ts-ignore
+import defaultGreenAppImg from '../assets/images/app_screen_mockup_green_1787707253513.jpg';
 
 interface MultiDeviceMockupProps {
-  imageUrl: string;
+  imageUrl?: string;
 }
 
 export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUrl }: MultiDeviceMockupProps) {
+  const displayImage = imageUrl || defaultGreenAppImg;
+
   return (
     <div 
       className="w-full py-20 relative overflow-hidden border-b border-slate-950 bg-cover bg-center select-none"
-      style={{ backgroundImage: `url(${imageUrl})` }}
+      style={{ backgroundImage: `url(${displayImage})` }}
     >
       {/* Premium dark glass overlay with radial atmospheric gradient */}
       <div className="absolute inset-0 bg-slate-950/93 backdrop-blur-[4px] z-0"></div>
-      <div className="absolute inset-0 bg-gradient-to-tr from-purple-950/40 via-slate-950/60 to-purple-950/30 z-0"></div>
+      <div className="absolute inset-0 bg-gradient-to-tr from-emerald-950/40 via-slate-950/60 to-teal-950/30 z-0"></div>
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/5 to-transparent z-0"></div>
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
         
         {/* Header section with subtitle */}
         <div className="text-center mb-14 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-[10px] md:text-xs font-black uppercase text-purple-300 tracking-wide backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] md:text-xs font-black uppercase text-emerald-300 tracking-wide backdrop-blur-sm shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
             Acesso Imediato em Qualquer Dispositivo
           </span>
           <h3 className="text-2xl md:text-3xl font-black uppercase text-white tracking-tight">
@@ -40,33 +44,33 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
           <div className="w-full lg:w-[35%] space-y-6 text-left order-2 lg:order-1">
             <div className="bg-slate-900/80 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-2xl space-y-5">
               <h4 className="font-extrabold text-white text-sm uppercase flex items-center gap-2 tracking-wide">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)]"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)]"></span>
                 Compatibilidade Total No Dia a Dia
               </h4>
               
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 text-xs text-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                   <span><strong className="text-white">Notebook / Desktop:</strong> Ideal para imprimir, ler com calma as tabelas e entender a metodologia em tela cheia.</span>
                 </li>
                 <li className="flex items-start gap-3 text-xs text-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                   <span><strong className="text-white">Tablet / iPad:</strong> Perfeito para deixar no balcão da cozinha enquanto prepara suas receitas naturais.</span>
                 </li>
                 <li className="flex items-start gap-3 text-xs text-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
                   <span><strong className="text-white">Smartphone / Celular:</strong> Leve na bolsa ou no bolso, consulte a lista de compras rapidamente no mercado.</span>
                 </li>
               </ul>
             </div>
 
-            <div className="flex items-center gap-4 px-5 py-4 rounded-xl bg-purple-950/40 backdrop-blur-md border border-purple-500/25 shadow-lg">
-              <div className="p-2 sm:p-2.5 rounded-lg bg-purple-600 text-white shadow-md">
+            <div className="flex items-center gap-4 px-5 py-4 rounded-xl bg-emerald-950/40 backdrop-blur-md border border-emerald-500/25 shadow-lg">
+              <div className="p-2 sm:p-2.5 rounded-lg bg-emerald-600 text-white shadow-md">
                 <Cpu className="w-5 h-5 animate-pulse" />
               </div>
               <div>
-                <p className="text-xs font-black text-purple-200 uppercase tracking-wide">Tecnologia Responsiva</p>
-                <p className="text-[11px] text-purple-300">Se adapta em tempo real a qualquer tamanho de visor.</p>
+                <p className="text-xs font-black text-emerald-200 uppercase tracking-wide">Tecnologia Responsiva</p>
+                <p className="text-[11px] text-emerald-300">Se adapta em tempo real a qualquer tamanho de visor.</p>
               </div>
             </div>
           </div>
@@ -88,13 +92,13 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
                       <span className="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
                       <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
                     </div>
-                    <div className="text-[7px] font-mono text-slate-500 bg-slate-900 rounded px-15 py-0.2">metodomanjaro.com</div>
+                    <div className="text-[7px] font-mono text-emerald-400 bg-slate-900 rounded px-15 py-0.2">metodomanjaro.com</div>
                     <div className="w-3"></div>
                   </div>
                   {/* Direct screenshot content */}
-                  <div className="w-full h-full bg-purple-900/10 rounded overflow-hidden">
+                  <div className="w-full h-full bg-emerald-950/30 rounded overflow-hidden">
                     <SmartImage 
-                      src={imageUrl} 
+                      src={displayImage} 
                       alt="Notebook content" 
                       containerClassName="w-full h-full"
                       className="w-full h-full object-cover"
@@ -105,8 +109,8 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
                 <div className="relative h-3 w-[114%] -left-[7%] bg-slate-800 rounded-b-xl shadow-2xl border-t border-slate-700">
                   <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-1 bg-slate-700 rounded-b"></div>
                 </div>
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-0.5 bg-slate-950/85 border border-slate-800 text-slate-400 font-bold text-[8px] uppercase tracking-wider rounded-full shadow">
-                  <Laptop className="w-2.5 h-2.5" /> Computador
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 bg-slate-950/90 border border-emerald-500/30 text-emerald-300 font-bold text-[8px] uppercase tracking-wider rounded-full shadow">
+                  <Laptop className="w-2.5 h-2.5 text-emerald-400" /> Computador
                 </div>
               </div>
 
@@ -117,7 +121,7 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
                   <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-slate-950 border border-slate-800"></div>
                   
                   {/* Tablet app preview container */}
-                  <div className="w-full h-full bg-gradient-to-b from-slate-950 via-purple-950 to-slate-900 rounded-xl overflow-hidden relative flex flex-col items-center justify-center p-3 text-center">
+                  <div className="w-full h-full bg-gradient-to-b from-slate-950 via-emerald-950/90 to-slate-900 rounded-xl overflow-hidden relative flex flex-col items-center justify-center p-3 text-center border border-emerald-500/20">
                     <div className="w-12 h-12 rounded-full bg-amber-500/10 border-2 border-amber-500 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.25)] mb-2 animate-pulse">
                       <ShieldCheck className="w-7 h-7 text-amber-400" />
                     </div>
@@ -127,8 +131,8 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
                   </div>
                 </div>
-                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-0.5 bg-slate-950/85 border border-slate-800 text-slate-400 font-bold text-[8px] uppercase tracking-wider rounded-full shadow">
-                  <Tablet className="w-2.5 h-2.5" /> Tablet
+                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 bg-slate-950/90 border border-emerald-500/30 text-emerald-300 font-bold text-[8px] uppercase tracking-wider rounded-full shadow">
+                  <Tablet className="w-2.5 h-2.5 text-emerald-400" /> Tablet
                 </div>
               </div>
 
@@ -142,7 +146,7 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
                   </div>
                   
                   {/* Screen Content */}
-                  <div className="w-full h-full bg-gradient-to-b from-slate-950 via-purple-950 to-slate-900 rounded-2.5xl overflow-hidden relative flex flex-col items-center justify-center p-2 text-center">
+                  <div className="w-full h-full bg-gradient-to-b from-slate-950 via-emerald-950/90 to-slate-900 rounded-2.5xl overflow-hidden relative flex flex-col items-center justify-center p-2 text-center border border-emerald-500/20">
                     <div className="w-9 h-9 rounded-full bg-amber-500/10 border-2 border-amber-500 flex items-center justify-center shadow-[0_0_12px_rgba(245,158,11,0.25)] mb-1">
                       <Award className="w-5.5 h-5.5 text-amber-400" />
                     </div>
@@ -153,8 +157,8 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
                     <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-white/10 via-transparent to-transparent -skew-x-12 pointer-events-none"></div>
                   </div>
                 </div>
-                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-0.5 bg-slate-950/85 border border-slate-800 text-slate-400 font-bold text-[8px] uppercase tracking-wider rounded-full shadow">
-                  <Smartphone className="w-2.5 h-2.5" /> Celular
+                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 bg-slate-950/90 border border-emerald-500/30 text-emerald-300 font-bold text-[8px] uppercase tracking-wider rounded-full shadow">
+                  <Smartphone className="w-2.5 h-2.5 text-emerald-400" /> Celular
                 </div>
               </div>
 

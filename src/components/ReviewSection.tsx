@@ -65,7 +65,7 @@ export const ReviewSection = React.memo(function ReviewSection({ id, defaultComm
     <div id={`fb-comment-root-${id}`} className="bg-white rounded-xl border border-slate-100/80 shadow-md p-4 sm:p-6 max-w-3xl mx-auto">
       <div className="flex items-center justify-between border-b border-slate-100 pb-2 sm:pb-3 mb-3 sm:mb-4">
         <h4 className="font-extrabold text-slate-800 text-sm sm:text-lg flex items-center gap-1.5">
-          <MessageSquare className="w-4 h-4 sm:w-5 h-5 text-purple-600 shrink-0" />
+          <MessageSquare className="w-4 h-4 sm:w-5 h-5 text-emerald-600 shrink-0" />
           Comentários do Facebook ({comments.length + 1})
         </h4>
         <span className="text-[10px] sm:text-xs text-slate-400 font-medium whitespace-nowrap">Os mais relevantes</span>
@@ -80,7 +80,7 @@ export const ReviewSection = React.memo(function ReviewSection({ id, defaultComm
             placeholder="Seu nome completo"
             value={newCommentName}
             onChange={(e) => setNewCommentName(e.target.value)}
-            className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 text-xs focus:outline-none focus:border-purple-500"
+            className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 text-xs focus:outline-none focus:border-emerald-500"
             required
           />
           <div className="text-[9px] sm:text-xs text-slate-400 flex items-center leading-tight">
@@ -92,13 +92,13 @@ export const ReviewSection = React.memo(function ReviewSection({ id, defaultComm
           value={newCommentText}
           onChange={(e) => setNewCommentText(e.target.value)}
           rows={2}
-          className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 text-xs focus:outline-none focus:border-purple-500 mb-2 resize-none"
+          className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 text-xs focus:outline-none focus:border-emerald-500 mb-2 resize-none"
           required
         ></textarea>
         <div className="flex justify-end">
           <button
             type="submit"
-            className="bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-[10px] sm:text-xs uppercase px-3.5 py-1.5 rounded-lg flex items-center gap-1 transition-colors shadow-sm"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[10px] sm:text-xs uppercase px-3.5 py-1.5 rounded-lg flex items-center gap-1 transition-colors shadow-sm cursor-pointer"
           >
             Enviar Comentário <Send className="w-3 h-3 shrink-0" />
           </button>

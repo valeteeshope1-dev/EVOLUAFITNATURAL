@@ -38,7 +38,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = React.memo(({
       {/* Shimmer / Skeleton Placeholder while loading */}
       {!isLoaded && !hasError && (
         <div className="absolute inset-0 bg-slate-800/40 animate-pulse flex items-center justify-center">
-          <div className="w-5 h-5 rounded-full border-2 border-purple-500/20 border-t-purple-500 animate-spin" />
+          <div className="w-5 h-5 rounded-full border-2 border-emerald-500/20 border-t-emerald-500 animate-spin" />
         </div>
       )}
 

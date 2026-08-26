@@ -14,9 +14,35 @@ import LiveViewerWidget from './components/LiveViewerWidget';
 import OptimizedImage from './components/OptimizedImage';
 import SmartImage from './components/SmartImage';
 import CaktoCheckoutModal from './components/CaktoCheckoutModal';
+import { BonusCardMockup } from './components/BonusCardMockup';
+import RecentSaleNotification from './components/RecentSaleNotification';
+import { getFastCdnImageUrl } from './utils/imageOptimizer';
 
 // @ts-ignore
 import logoUrl from './assets/images/logo_manjaro_natural_1781820718710.jpg';
+
+const heroBackgroundSlides = [
+  {
+    id: 'hero-bg-1',
+    before: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&auto=format&fit=crop&q=80',
+    after: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'hero-bg-2',
+    before: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&auto=format&fit=crop&q=80',
+    after: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'hero-bg-3',
+    before: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=900&auto=format&fit=crop&q=80',
+    after: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 'hero-bg-4',
+    before: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=900&auto=format&fit=crop&q=80',
+    after: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&auto=format&fit=crop&q=80',
+  }
+];
 
 import { 
   ShieldCheck, 
@@ -29,6 +55,7 @@ import {
   ArrowRight, 
   Check,
   Flame,
+  Leaf,
   Award,
   Heart,
   Zap,
@@ -60,6 +87,18 @@ export default function App() {
             parsed.resultsCarouselImages = [...(defaultLandingContent.resultsCarouselImages || [])];
             updated = true;
           }
+          if (!parsed.notificationText || parsed.notificationText.includes("🔥 OFERTA DE LANÇAMENTO:")) {
+            parsed.notificationText = "OFERTA DE LANÇAMENTO • DE R$89,90 POR APENAS R$19,90";
+            updated = true;
+          }
+          if (!parsed.headlineHighlight || parsed.headlineHighlight.includes("🔥 OFERTA")) {
+            parsed.headlineHighlight = "PROTOCOLO NATURAL DE 25 DIAS";
+            updated = true;
+          }
+          if (parsed.headlineMain && parsed.headlineMain.includes("Perca Até 10kg")) {
+            parsed.headlineMain = "DESBLOQUEIE A QUEIMA NATURAL DE GORDURA EM 25 DIAS";
+            updated = true;
+          }
           if (updated) {
             localStorage.setItem('manjaronatural25_sales_config', JSON.stringify(parsed));
           }
@@ -75,6 +114,15 @@ export default function App() {
 
   const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
   const [isCaktoModalOpen, setIsCaktoModalOpen] = useState<boolean>(false);
+  const [heroBgIndex, setHeroBgIndex] = useState<number>(0);
+
+  // 🔄 Alterna o slideshow de Antes/Depois do fundo translúcido a cada 4 segundos
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroBgIndex((prev) => (prev + 1) % heroBackgroundSlides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
 
   // 🚀 Proactively preload all key landing page images into the browser cache
   useEffect(() => {
@@ -217,7 +265,6 @@ export default function App() {
           solidRing: 'focus:ring-amber-400'
         };
       case 'purple':
-      default:
         return {
           text: 'text-purple-600',
           darkText: 'text-purple-700',
@@ -231,19 +278,46 @@ export default function App() {
           pulse: 'animate-pulse-purple',
           solidRing: 'focus:ring-purple-500'
         };
+      case 'emerald':
+      default:
+        return {
+          text: 'text-emerald-600',
+          darkText: 'text-emerald-700',
+          bg: 'bg-emerald-600',
+          bgHover: 'hover:bg-emerald-700',
+          border: 'border-emerald-600',
+          borderLight: 'border-emerald-100',
+          bgLight: 'bg-emerald-50',
+          badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          bulletIcon: 'bg-emerald-50 text-emerald-600',
+          pulse: 'animate-pulse-emerald',
+          solidRing: 'focus:ring-emerald-500'
+        };
     }
   }, [content.primaryColor]);
 
   return (
-    <div id="home-sales-root" className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-purple-200 selection:text-purple-900 leading-relaxed scroll-smooth">
+    <div id="home-sales-root" className={`min-h-screen bg-white font-sans text-slate-800 selection:bg-emerald-200 selection:text-emerald-900 leading-relaxed scroll-smooth pb-16 sm:pb-0 ${content.showNotification ? 'pt-8 sm:pt-9' : ''}`}>
       
-      {/* Dynamic Header Notification Ribbon */}
+      {/* Dynamic Header Notification Ribbon (Fixed to viewport - follows the user on scroll) */}
       {content.showNotification && (
-        <div id="top-notification-ribbon" className="bg-gradient-to-r from-purple-800 via-indigo-900 to-purple-800 py-2.5 px-4 text-center text-white text-xs font-bold leading-normal flex flex-wrap items-center justify-center gap-3 shadow-md border-b border-purple-700/50">
-          <span>{content.notificationText}</span>
-          <div className="bg-black/20 px-2.5 py-0.5 rounded-full text-[11px] font-mono whitespace-nowrap flex items-center gap-1 border border-white/10">
-            <Clock className="w-3.5 h-3.5 text-yellow-300 animate-spin-slow" />
-            OFERTA EXPIRA EM: <RibbonCountdownString />
+        <div 
+          id="top-notification-ribbon" 
+          className="fixed top-0 inset-x-0 w-full z-50 bg-[#023826] py-1 sm:py-1.5 px-2.5 sm:px-4 text-center shadow-md border-b border-[#045037] backdrop-blur-md transition-all"
+        >
+          <div className="max-w-4xl mx-auto flex flex-row items-center justify-center gap-2 sm:gap-4 flex-wrap">
+            <div className="flex items-center justify-center gap-1.5 text-center">
+              <Flame className="w-3.5 h-3.5 text-[#34d399] fill-[#34d399]/20 flex-shrink-0 animate-pulse" />
+              <span className="text-white text-[10px] sm:text-xs font-black uppercase tracking-tight">
+                {content.notificationText || "OFERTA DE LANÇAMENTO • DE R$89,90 POR APENAS R$19,90"}
+              </span>
+            </div>
+            
+            <div className="bg-[#02281c]/90 border border-[#0d5940] px-2.5 py-0.5 rounded-full inline-flex items-center justify-center gap-1 text-[9px] sm:text-[10px] font-bold font-mono tracking-tight shadow-inner">
+              <Clock className="w-2.5 h-2.5 text-[#34d399]" />
+              <span className="text-[#a7f3d0]">EXPIRA EM:</span>
+              <span className="text-[#34d399] font-black"><RibbonCountdownString /></span>
+            </div>
           </div>
         </div>
       )}
@@ -254,6 +328,53 @@ export default function App() {
 
       {/* Primary Hero Presentation */}
       <header id="masthead" className="bg-white text-slate-900 pt-8 pb-14 sm:pt-12 sm:pb-24 px-4 md:px-8 border-b border-slate-200 relative overflow-hidden">
+        
+        {/* 1. 🖼️ CAMADA DE IMAGENS EM SEGUNDO PLANO (BACKGROUND SLIDESHOW) */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+          {heroBackgroundSlides.map((slide, index) => {
+            const isActive = index === heroBgIndex;
+            return (
+              <div
+                key={slide.id}
+                className={`absolute inset-0 w-full h-full flex transition-all duration-1000 ease-in-out transform ${
+                  isActive 
+                    ? 'opacity-100 scale-105 z-10' 
+                    : 'opacity-0 scale-100 z-0'
+                }`}
+              >
+                {/* Lado Esquerdo (Antes) 50% */}
+                <div className="relative w-1/2 h-full overflow-hidden bg-slate-900 border-r border-white/20">
+                  <img
+                    src={getFastCdnImageUrl(slide.before, 900)}
+                    alt="Antes"
+                    className="w-full h-full object-cover object-center filter saturate-90 contrast-110"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                  <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full text-white text-[9px] font-bold uppercase tracking-wider border border-white/20">
+                    Antes
+                  </div>
+                </div>
+
+                {/* Lado Direito (Depois) 50% */}
+                <div className="relative w-1/2 h-full overflow-hidden bg-slate-900">
+                  <img
+                    src={getFastCdnImageUrl(slide.after, 900)}
+                    alt="Depois"
+                    className="w-full h-full object-cover object-center filter saturate-115 contrast-110"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                  <div className="absolute top-4 right-4 bg-emerald-600/80 backdrop-blur-md px-2.5 py-0.5 rounded-full text-white text-[9px] font-black uppercase tracking-wider border border-emerald-400/40">
+                    Depois
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 2. 🌫️ CAMADA DE VIDRO FOSCO E CONTRASTE COM MAIOR INTENSIDADE VISÍVEL */}
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/88 via-white/70 to-white/92 backdrop-blur-[2px] bg-emerald-950/10 pointer-events-none" />
+
         <div className="max-w-4xl mx-auto relative z-10">
           
           {/* Real-time page viewers badge - Aligned Right */}
@@ -272,18 +393,28 @@ export default function App() {
 
           <div className="text-center space-y-4 sm:space-y-6">
             
-            {/* Logo badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 rounded-full border border-purple-200 shadow-sm">
-            <Flame className="w-3.5 h-3.5 text-purple-600 animate-pulse" />
-            <span className="text-[9px] sm:text-xs font-extrabold tracking-widest text-purple-700 uppercase">
-              {content.headlineHighlight} • De R$89,90 por apenas R$19,90
-            </span>
-          </div>
+            {/* Protocol Badge (Exact match with user reference) */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#e8fbf0]/95 backdrop-blur-sm rounded-full border border-[#86efac] shadow-sm">
+              <Leaf className="w-4 h-4 text-[#009b4d] shrink-0" />
+              <span className="text-[10px] sm:text-xs font-black tracking-wider text-[#00875a] uppercase">
+                {content.headlineHighlight || "PROTOCOLO NATURAL DE 25 DIAS"}
+              </span>
+            </div>
 
-          {/* Epic Main Headline Copy */}
-          <h1 id="headline-main" className="text-2xl sm:text-3.5xl md:text-5xl lg:text-5.5xl font-black tracking-tight leading-tight uppercase text-slate-900">
-            {content.headlineMain}
-          </h1>
+            {/* Epic Main Headline Copy */}
+            <h1 id="headline-main" className="text-2xl sm:text-3.5xl md:text-5xl lg:text-5.5xl font-black tracking-tight leading-[1.14] uppercase text-slate-900 max-w-3xl mx-auto">
+              {content.headlineMain === "DESBLOQUEIE A QUEIMA NATURAL DE GORDURA EM 25 DIAS" ? (
+                <>
+                  DESBLOQUEIE A QUEIMA<br /> NATURAL DE GORDURA EM <span className="text-[#009b4d] font-black">25 DIAS</span>
+                </>
+              ) : content.headlineMain.includes("25 DIAS") ? (
+                <>
+                  {content.headlineMain.replace("25 DIAS", "").trim()} <span className="text-[#009b4d] font-black">25 DIAS</span>
+                </>
+              ) : (
+                content.headlineMain
+              )}
+            </h1>
 
           {/* Subheadline hook */}
           <p id="headline-sub" className="text-slate-700 text-xs sm:text-sm md:text-lg font-normal leading-relaxed max-w-3xl mx-auto">
@@ -291,73 +422,70 @@ export default function App() {
           </p>
           {/* Trust points underneath headline */}
           <div id="vsl-trustpoints" className="pt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-slate-600 text-[10px] sm:text-xs text-center border-t border-slate-200 max-w-3xl mx-auto font-medium">
-            <span className="flex items-center justify-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-purple-600" /> Acesso Seguro SSL</span>
-            <span className="flex items-center justify-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-purple-600" /> Método Natural</span>
-            <span className="flex items-center justify-center gap-1.5"><Lock className="w-3.5 h-3.5 text-purple-600" /> Privacidade Protegida</span>
-            <span className="flex items-center justify-center gap-1.5"><FileCheck2 className="w-3.5 h-3.5 text-purple-600" /> Compra Garantida</span>
+            <span className="flex items-center justify-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Acesso Seguro SSL</span>
+            <span className="flex items-center justify-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-emerald-600" /> Método Natural</span>
+            <span className="flex items-center justify-center gap-1.5"><Lock className="w-3.5 h-3.5 text-emerald-600" /> Privacidade Protegida</span>
+            <span className="flex items-center justify-center gap-1.5"><FileCheck2 className="w-3.5 h-3.5 text-emerald-600" /> Compra Garantida</span>
           </div>
 
-          {/* Simple CTA underneath VSL (Replicating exact pricing style from the user image) */}
-          <div className="pt-6 flex flex-col items-center w-full">
-            <div className="w-full max-w-2xl bg-[#110f12] border-2 border-slate-800/80 rounded-2xl sm:rounded-[32px] p-4 sm:p-6 md:p-10 shadow-2xl relative text-center">
+          {/* 🎁 3D BONUS BOOKS SECTION DIRECTLY UNDERNEATH VSL / HEADER */}
+          <section id="bonus" className="pt-8 sm:pt-12 pb-4 w-full">
+            <div className="max-w-6xl mx-auto">
               
-              {/* Header Warning */}
-              <div className="space-y-0.5 sm:space-y-1">
-                <div className="text-[11px] sm:text-sm md:text-base font-black uppercase text-yellow-400 tracking-wide">
-                  ⚠️ <span className="text-[#ff3b30]">ATENÇÃO</span> – VOCÊ NÃO VERÁ ESSA OFERTA NOVAMENTE
+              <div className="text-center mb-6 sm:mb-10">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-amber-100/80 rounded-full border border-amber-300/60 text-amber-800 text-[10px] sm:text-xs font-black mb-2.5 uppercase tracking-wider shadow-sm">
+                  <Gift className="w-3.5 h-3.5 text-amber-600 animate-bounce" />
+                  <span>BÔNUS EXCLUSIVOS E 100% GRATUITOS</span>
                 </div>
-                <div className="text-[9px] sm:text-xs md:text-sm font-black uppercase text-yellow-400">
-                  APROVEITE, POIS É SOMENTE PARA AS 10 PRIMEIRAS
-                </div>
+                <h2 className="text-xl sm:text-3.5xl md:text-4xl font-black text-slate-900 uppercase tracking-tight">
+                  Se Inscreva Hoje e Leve +4 Super Bônus de Presente
+                </h2>
+                <p className="text-slate-600 text-xs sm:text-sm mt-2 max-w-2xl mx-auto">
+                  Separamos 4 bônus especiais que acelerarão ainda mais seus resultados, fornecendo receitas, alongamentos e exercícios para você praticar de onde estiver.
+                </p>
               </div>
 
-              {/* Sub-header text */}
-              <p className="text-[9px] sm:text-xs font-bold text-slate-300 uppercase tracking-widest mt-4 sm:mt-6">
-                Oferta por tempo limitado, logo menos encerrará...
-              </p>
-
-              {/* 24-hr Countdown digits centered */}
-              <div className="my-3 sm:my-4">
-                <HeroCountdownBox />
+              {/* Grid of Bonus Cards with 3D Book Mockups */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                {content.bonuses.map((bonus, i) => (
+                  <BonusCardMockup 
+                    key={bonus.id} 
+                    bonus={bonus} 
+                    index={i} 
+                  />
+                ))}
               </div>
 
-              {/* Pricing breakdown */}
-              <div className="space-y-1 sm:space-y-2 select-none">
-                <p className="text-xs sm:text-base md:text-xl font-bold text-slate-100 uppercase tracking-tight">
-                  Promoção limitada de <span className="relative inline-block font-black text-white px-0.5 inline-flex items-center">
-                    <span className="line-through decoration-[#ff3b30] decoration-[2px] sm:decoration-[3px]">R$ 89,90</span>
-                    <span className="absolute inset-x-0 h-[1.5px] sm:h-[2.5px] bg-[#ff3b30] rotate-[-12deg] transform origin-center"></span>
-                    <span className="absolute inset-x-0 h-[1.5px] sm:h-[2.5px] bg-[#ff3b30] rotate-[12deg] transform origin-center"></span>
-                  </span> por
+              {/* 🌿 TOTAL BONUS VALUE BANNER (Replicating the exact green card from example) */}
+              <div className="bg-[#dcfce7] border-2 border-[#86efac] rounded-3xl p-6 sm:p-8 max-w-xl mx-auto text-center mt-8 sm:mt-10 shadow-md">
+                <p className="text-slate-900 font-black text-xs sm:text-sm uppercase tracking-wider">
+                  VALOR TOTAL DOS BÔNUS
                 </p>
-                
-                <p className="text-lg sm:text-3.5xl font-black text-white uppercase tracking-tight flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
-                  <span>Apenas</span>
-                  <span className="text-[#d8f030] relative inline-block px-1 font-black pb-0.5">
-                    4X de R$ 5,77
-                    {/* Hand-drawn underline/accent simulator */}
-                    <span className="absolute left-0 right-0 -bottom-1 h-[2px] sm:h-[3px] bg-[#d8f030]/50 rounded-full"></span>
-                  </span>
+                <p className="text-slate-500 font-bold line-through text-sm sm:text-lg my-1 font-mono">
+                  De R$ {content.bonuses.reduce((acc, b) => acc + b.originalPrice, 0).toFixed(2).replace('.', ',')}
                 </p>
+                <p className="text-[#009b4d] font-black text-2xl sm:text-4xl uppercase tracking-tight">
+                  Hoje por GRÁTIS
+                </p>
+              </div>
 
-                <p className="text-2xl sm:text-5xl md:text-[52px] font-black text-white tracking-tight pt-1 sm:pt-2">
-                  ou R$ 19,90 á vista
-                </p>
+              {/* Call to Action button directly underneath */}
+              <div className="flex flex-col items-center justify-center mt-6 sm:mt-8">
+                <a 
+                  href="#oferta"
+                  className="w-full max-w-lg bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-base md:text-lg py-4 sm:py-5 px-6 sm:px-8 rounded-2xl flex items-center justify-center gap-2 shadow-xl hover:scale-105 active:scale-95 transition-all uppercase tracking-wider animate-pulse-emerald text-center"
+                >
+                  <Gift className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-300 shrink-0" />
+                  <span>QUERO GARANTIR TODOS OS BÔNUS GRÁTIS</span>
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                </a>
+                <span className="text-[10px] text-slate-500 mt-2.5 font-mono tracking-widest uppercase">
+                  ⚡ OFERTA VÁLIDA SOMENTE PARA OS PRIMEIROS INSCRITOS DE HOJE
+                </span>
               </div>
 
             </div>
-
-            <a 
-              href="#oferta"
-              className="w-[210px] sm:w-full sm:max-w-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-[10px] sm:text-base md:text-lg py-2.5 sm:py-5 px-4 sm:px-8 rounded-lg sm:rounded-2xl flex items-center justify-center gap-1.5 transition-transform shadow-xl hover:scale-105 active:scale-95 animate-pulse-purple uppercase tracking-wider mt-3 sm:mt-6 whitespace-nowrap"
-            >
-              QUERO COMEÇAR AGORA
-              <ArrowRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 flex-shrink-0" />
-            </a>
-            <span className="text-[9px] text-slate-500 mt-2.5 font-mono tracking-widest uppercase">
-              🔒 PAGAMENTO ÚNICO • SEM MENSALIDADES • LIBERAÇÃO IMEDIATA
-            </span>
-          </div>
+          </section>
           </div>
         </div>
       </header>
@@ -366,7 +494,7 @@ export default function App() {
       <section id="feedback-topo" className="py-10 sm:py-20 bg-white text-slate-800 border-b border-slate-100 relative">
         <div className="max-w-5xl mx-auto px-4 md:px-8 text-center relative z-10 space-y-4 sm:space-y-6">
           <div className="text-center space-y-1.5 sm:space-y-2">
-            <span className="text-purple-600 text-[10px] sm:text-xs font-black tracking-widest uppercase block animate-pulse">
+            <span className="text-emerald-600 text-[10px] sm:text-xs font-black tracking-widest uppercase block animate-pulse">
               ★ DEPOIMENTOS DE QUEM MUDOU DE VIDA ★
             </span>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-slate-950 tracking-tight">
@@ -391,13 +519,13 @@ export default function App() {
       </section>
 
       {/* 🔴 SEÇÃO DE PROBLEMAS (EMOTIONAL & REVOLUTIONARY WRITING) */}
-      <section id="problemas" className="content-auto py-12 sm:py-24 px-4 md:px-8 bg-slate-900 text-white relative border-b border-indigo-950">
+      <section id="problemas" className="content-auto py-12 sm:py-24 px-4 md:px-8 bg-slate-900 text-white relative border-b border-slate-900">
         <div className="absolute top-0 left-0 right-0 h-16 sm:h-24 bg-gradient-to-b from-slate-950 to-transparent pointer-events-none"></div>
         <div className="max-w-4xl mx-auto">
           
           <div className="text-center mb-8 sm:mb-16 space-y-2 sm:space-y-3">
-            <span className="text-red-500 text-[10px] sm:text-xs font-black tracking-widest uppercase flex items-center justify-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5" /> VOCÊ JÁ PASSOU POR ISSO?
+            <span className="text-emerald-400 text-[10px] sm:text-xs font-black tracking-widest uppercase flex items-center justify-center gap-1.5">
+              <AlertTriangle className="w-3.5 h-3.5 text-emerald-400" /> VOCÊ JÁ PASSOU POR ISSO?
             </span>
             <h2 className="text-xl sm:text-3xl md:text-4.5xl font-black uppercase tracking-tight text-white">
               Por que a maioria das pessoas fracassa ao tentar emagrecer?
@@ -410,8 +538,8 @@ export default function App() {
           {/* Interactive grid of pain points */}
           <div className="grid grid-cols-3 gap-2 sm:gap-6">
             
-            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-red-500/10 flex flex-col gap-2 sm:gap-4">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center flex-shrink-0 font-bold border border-red-500/20">
+            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-emerald-500/20 flex flex-col gap-2 sm:gap-4 hover:border-emerald-500/40 transition-colors">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold border border-emerald-500/20">
                 <Ban className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
@@ -420,8 +548,8 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-red-500/10 flex flex-col gap-2 sm:gap-4">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center flex-shrink-0 font-bold border border-red-500/20">
+            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-emerald-500/20 flex flex-col gap-2 sm:gap-4 hover:border-emerald-500/40 transition-colors">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold border border-emerald-500/20">
                 <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 rotate-180" />
               </div>
               <div>
@@ -430,8 +558,8 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-red-500/10 flex flex-col gap-2 sm:gap-4">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center flex-shrink-0 font-bold border border-red-500/20">
+            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-emerald-500/20 flex flex-col gap-2 sm:gap-4 hover:border-emerald-500/40 transition-colors">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold border border-emerald-500/20">
                 <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
@@ -440,9 +568,9 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-red-500/10 flex flex-col gap-2 sm:gap-4">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center flex-shrink-0 font-bold border border-red-500/20">
-                <Zap className="w-4 h-4 sm:w-5 sm:h-5 opacity-50" />
+            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-emerald-500/20 flex flex-col gap-2 sm:gap-4 hover:border-emerald-500/40 transition-colors">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold border border-emerald-500/20">
+                <Zap className="w-4 h-4 sm:w-5 sm:h-5 opacity-80" />
               </div>
               <div>
                 <h3 className="text-white font-extrabold text-[10px] sm:text-base mb-0.5 sm:mb-1 leading-tight">Falta de Energia</h3>
@@ -450,8 +578,8 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-red-500/10 flex flex-col gap-2 sm:gap-4">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center flex-shrink-0 font-bold border border-red-500/20">
+            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-emerald-500/20 flex flex-col gap-2 sm:gap-4 hover:border-emerald-500/40 transition-colors">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold border border-emerald-500/20">
                 <Activity className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
@@ -460,8 +588,8 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-red-500/5 flex flex-col gap-2 sm:gap-4">
-              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center flex-shrink-0 font-bold border border-red-500/20">
+            <div className="bg-slate-950/60 p-2 sm:p-6 rounded-xl sm:rounded-2.5xl border border-emerald-500/20 flex flex-col gap-2 sm:gap-4 hover:border-emerald-500/40 transition-colors">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold border border-emerald-500/20">
                 <Ban className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
@@ -473,7 +601,7 @@ export default function App() {
           </div>
 
           {/* Empathy statement */}
-          <div className="mt-8 sm:mt-12 bg-red-950/20 border border-red-500/20 p-4 sm:p-8 rounded-2xl sm:rounded-3xl text-center">
+          <div className="mt-8 sm:mt-12 bg-emerald-950/20 border border-emerald-500/30 p-4 sm:p-8 rounded-2xl sm:rounded-3xl text-center">
             <p className="text-slate-100 text-xs sm:text-base leading-relaxed max-w-3xl mx-auto font-medium">
               💡 <strong>A verdade que ninguém te conta:</strong> O problema zero não é falta de esforço ou força de vontade de sua parte. O erro está em forçar o seu corpo a seguir dietas restritivas extremas que sabotam e desaceleram o seu próprio metabolismo sob estresse.
             </p>
@@ -485,7 +613,7 @@ export default function App() {
       {/* 📊 INTERACTIVE PROJECTION CALCULATOR SECTION */}
       <section id="diagnostic-calc" className="content-auto py-6 sm:py-20 px-3 sm:px-4 md:px-8 bg-slate-950 text-white relative border-b border-slate-900">
         <div className="max-w-4xl mx-auto text-center mb-4 sm:mb-10">
-          <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-purple-400 mb-0.5 sm:mb-2 block">
+          <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-emerald-400 mb-0.5 sm:mb-2 block">
             SIMULADOR BIOMÉTRICO
           </span>
           <h2 className="text-base sm:text-2xl md:text-3.5xl font-black uppercase tracking-tight">
@@ -504,7 +632,7 @@ export default function App() {
         <div className="max-w-4xl mx-auto">
           
           <div className="text-center mb-10 sm:mb-16 space-y-2">
-            <span className="text-purple-600 text-[10px] sm:text-xs font-black tracking-widest uppercase block">CONCEITO INOVADOR</span>
+            <span className="text-emerald-600 text-[10px] sm:text-xs font-black tracking-widest uppercase block">CONCEITO INOVADOR</span>
             <h2 className="text-xl sm:text-3xl md:text-4.5xl font-black text-slate-900 uppercase tracking-tight">
               O Que é o Método Manjaro Natural 25 Dias?
             </h2>
@@ -516,7 +644,7 @@ export default function App() {
           {/* Visual representation of pillars arranged side-by-side on all screen sizes */}
           <div className="grid grid-cols-5 gap-1.5 sm:gap-4 mb-6 sm:mb-10">
             <div className="bg-slate-50 p-2 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex flex-col items-center text-center gap-1 sm:gap-3">
-              <div className="p-1 sm:p-2 bg-purple-100 rounded-lg text-purple-600 font-bold text-[8px] sm:text-xs font-mono">01</div>
+              <div className="p-1 sm:p-2 bg-emerald-100 rounded-lg text-emerald-700 font-bold text-[8px] sm:text-xs font-mono">01</div>
               <div>
                 <h4 className="font-extrabold text-slate-800 text-[9px] sm:text-xs md:text-sm uppercase leading-tight">Estratégias</h4>
                 <p className="text-slate-500 text-[8px] sm:text-xs mt-0.5 sm:mt-1 leading-normal">Alimentos baixos em açúcar/índice glicêmico.</p>
@@ -524,7 +652,7 @@ export default function App() {
             </div>
 
             <div className="bg-slate-50 p-2 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex flex-col items-center text-center gap-1 sm:gap-3">
-              <div className="p-1 sm:p-2 bg-purple-100 rounded-lg text-purple-600 font-bold text-[8px] sm:text-xs font-mono">02</div>
+              <div className="p-1 sm:p-2 bg-emerald-100 rounded-lg text-emerald-700 font-bold text-[8px] sm:text-xs font-mono">02</div>
               <div>
                 <h4 className="font-extrabold text-slate-800 text-[9px] sm:text-xs md:text-sm uppercase leading-tight font-sans">Hábitos</h4>
                 <p className="text-slate-500 text-[8px] sm:text-xs mt-0.5 sm:mt-1 leading-normal">Rotinas fáceis para desinchar e regular o corpo.</p>
@@ -532,7 +660,7 @@ export default function App() {
             </div>
 
             <div className="bg-slate-50 p-2 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex flex-col items-center text-center gap-1 sm:gap-3">
-              <div className="p-1 sm:p-2 bg-purple-100 rounded-lg text-purple-600 font-bold text-[8px] sm:text-xs font-mono">03</div>
+              <div className="p-1 sm:p-2 bg-emerald-100 rounded-lg text-emerald-700 font-bold text-[8px] sm:text-xs font-mono">03</div>
               <div>
                 <h4 className="font-extrabold text-slate-800 text-[9px] sm:text-xs md:text-sm uppercase leading-tight font-sans">Organização</h4>
                 <p className="text-slate-500 text-[8px] sm:text-xs mt-0.5 sm:mt-1 leading-normal">Guias rápidos focados em praticidade digestiva.</p>
@@ -540,7 +668,7 @@ export default function App() {
             </div>
 
             <div className="bg-slate-50 p-2 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex flex-col items-center text-center gap-1 sm:gap-3">
-              <div className="p-1 sm:p-2 bg-purple-100 rounded-lg text-purple-600 font-bold text-[8px] sm:text-xs font-mono">04</div>
+              <div className="p-1 sm:p-2 bg-emerald-100 rounded-lg text-emerald-700 font-bold text-[8px] sm:text-xs font-mono">04</div>
               <div>
                 <h4 className="font-extrabold text-slate-800 text-[9px] sm:text-xs md:text-sm uppercase leading-tight font-sans">Compulsão</h4>
                 <p className="text-slate-500 text-[8px] sm:text-xs mt-0.5 sm:mt-1 leading-normal">Nutrição inteligente para silenciar doces.</p>
@@ -548,7 +676,7 @@ export default function App() {
             </div>
 
             <div className="bg-slate-50 p-2 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex flex-col items-center text-center gap-1 sm:gap-3">
-              <div className="p-1 sm:p-2 bg-purple-100 rounded-lg text-purple-600 font-bold text-[8px] sm:text-xs font-mono">05</div>
+              <div className="p-1 sm:p-2 bg-emerald-100 rounded-lg text-emerald-700 font-bold text-[8px] sm:text-xs font-mono">05</div>
               <div>
                 <h4 className="font-extrabold text-slate-800 text-[9px] sm:text-xs md:text-sm uppercase leading-tight font-sans">Ancestrais</h4>
                 <p className="text-slate-500 text-[8px] sm:text-xs mt-0.5 sm:mt-1 leading-normal">Uso de chás funcionais aceleradores.</p>
@@ -558,10 +686,10 @@ export default function App() {
 
           {/* Visual reassurance banner below cards */}
           <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 self-stretch">
-            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-36 h-36 bg-purple-500/10 rounded-full blur-3xl"></div>
+            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-36 h-36 bg-emerald-500/10 rounded-full blur-3xl"></div>
             
             <div className="space-y-2.5 sm:space-y-4 flex-1">
-              <div className="inline-flex py-1 px-2.5 bg-purple-500/20 rounded-lg border border-purple-500/30 text-purple-300 text-[9px] sm:text-[10px] uppercase font-extrabold font-mono tracking-widest">
+              <div className="inline-flex py-1 px-2.5 bg-emerald-500/20 rounded-lg border border-emerald-500/30 text-emerald-300 text-[9px] sm:text-[10px] uppercase font-extrabold font-mono tracking-widest">
                 100% APLICÁVEL
               </div>
               <h3 className="text-base sm:text-xl md:text-2xl font-black uppercase text-white leading-tight">
@@ -573,7 +701,7 @@ export default function App() {
             </div>
 
             <div className="pt-3 sm:pt-0 sm:pl-6 border-t md:border-t-0 md:border-l border-slate-800 flex items-center gap-2 sm:gap-3 shrink-0">
-              <Check className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400 flex-shrink-0" />
+              <Check className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 flex-shrink-0" />
               <span className="text-[10px] sm:text-xs font-semibold text-slate-200 max-w-[180px] leading-snug">Sem ingredientes caros ou difíceis de encontrar.</span>
             </div>
           </div>
@@ -585,17 +713,17 @@ export default function App() {
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-6">
               <div className="bg-slate-50 p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-100">
-                <span className="text-[8px] sm:text-[9px] uppercase font-bold text-purple-600 block mb-1">DIAS 1 A 7</span>
+                <span className="text-[8px] sm:text-[9px] uppercase font-bold text-emerald-600 block mb-1">DIAS 1 A 7</span>
                 <h4 className="font-extrabold text-slate-800 text-[10px] sm:text-xs md:text-sm mb-1 sm:mb-1.5 leading-tight">{content.phase1Title}</h4>
                 <p className="text-slate-500 text-[8.5px] sm:text-xs leading-normal sm:leading-relaxed">{content.phase1Desc}</p>
               </div>
               <div className="bg-slate-50 p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-100">
-                <span className="text-[8px] sm:text-[9px] uppercase font-bold text-purple-600 block mb-1">DIAS 8 A 18</span>
+                <span className="text-[8px] sm:text-[9px] uppercase font-bold text-emerald-600 block mb-1">DIAS 8 A 18</span>
                 <h4 className="font-extrabold text-slate-800 text-[10px] sm:text-xs md:text-sm mb-1 sm:mb-1.5 leading-tight">{content.phase2Title}</h4>
                 <p className="text-slate-500 text-[8.5px] sm:text-xs leading-normal sm:leading-relaxed">{content.phase2Desc}</p>
               </div>
               <div className="bg-slate-50 p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-100">
-                <span className="text-[8px] sm:text-[9px] uppercase font-bold text-purple-600 block mb-1">DIAS 19 A 25</span>
+                <span className="text-[8px] sm:text-[9px] uppercase font-bold text-emerald-600 block mb-1">DIAS 19 A 25</span>
                 <h4 className="font-extrabold text-slate-800 text-[10px] sm:text-xs md:text-sm mb-1 sm:mb-1.5 leading-tight">{content.phase3Title}</h4>
                 <p className="text-slate-500 text-[8.5px] sm:text-xs leading-normal sm:leading-relaxed">{content.phase3Desc}</p>
               </div>
@@ -606,14 +734,14 @@ export default function App() {
       </section>
 
       {/* 📸 SEGUNDO ELEMENTO DE IMAGEM DO SITE (PRODUTO E APRESENTAÇÃO MULTI-DISPOSITIVOS MOCKUPS) */}
-      <MultiDeviceMockup imageUrl="https://i.ibb.co/5gBC2xhM/IMG2SITE.png" />
+      <MultiDeviceMockup />
 
       {/* 🛡️ SEÇÃO BENEFÍCIOS */}
       <section id="beneficios" className="content-auto py-12 sm:py-24 px-4 md:px-8 bg-slate-50 border-b border-slate-200/40 relative">
         <div className="max-w-4xl mx-auto">
           
           <div className="text-center mb-10 sm:mb-16 space-y-2">
-            <span className="text-purple-600 text-[10px] sm:text-xs font-black tracking-widest uppercase">RESULTADOS GARANTIDOS</span>
+            <span className="text-emerald-600 text-[10px] sm:text-xs font-black tracking-widest uppercase">RESULTADOS GARANTIDOS</span>
             <h2 className="text-xl sm:text-3xl md:text-4.5xl font-black text-slate-900 uppercase tracking-tight">
               Os Benefícios Reais da Sua Nova Jornada
             </h2>
@@ -626,7 +754,7 @@ export default function App() {
           <div className="grid grid-cols-4 gap-1.5 sm:gap-6">
             
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -636,7 +764,7 @@ export default function App() {
             </div>
 
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -646,7 +774,7 @@ export default function App() {
             </div>
 
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -656,7 +784,7 @@ export default function App() {
             </div>
 
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -666,7 +794,7 @@ export default function App() {
             </div>
 
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -676,7 +804,7 @@ export default function App() {
             </div>
 
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -686,7 +814,7 @@ export default function App() {
             </div>
 
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -696,7 +824,7 @@ export default function App() {
             </div>
 
             <div className="bg-white p-2 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-150 shadow-sm flex flex-col gap-1.5 sm:gap-3.5 text-center items-center">
-              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0">
+              <div className="w-6 h-6 sm:w-12 sm:h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0">
                 <Check className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
               </div>
               <div>
@@ -715,7 +843,7 @@ export default function App() {
         <div className="max-w-5xl mx-auto">
           
           <div className="text-center mb-8 sm:mb-10">
-            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-purple-600 mb-1.5 sm:mb-2 block">
+            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-emerald-600 mb-1.5 sm:mb-2 block">
               HISTÓRIAS REAIS DE TRANSFORMAÇÃO
             </span>
             <h2 className="text-xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight">
@@ -733,16 +861,16 @@ export default function App() {
       </section>
 
       {/* 🏅 SELOS E CERTIFICAÇÕES DE QUALIDADE E CONFIANÇA */}
-      <section id="selos-manjaro" className="content-auto py-12 sm:py-24 px-4 bg-zinc-950 text-white relative border-t border-b border-purple-900/40 overflow-hidden select-none">
+      <section id="selos-manjaro" className="content-auto py-12 sm:py-24 px-4 bg-zinc-950 text-white relative border-t border-b border-emerald-900/40 overflow-hidden select-none">
         
         {/* Glowing Ambient Spotlights in the background to lift the dark layout premium look */}
-        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-emerald-600/5 rounded-full blur-[140px] pointer-events-none"></div>
+        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-emerald-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-teal-600/10 rounded-full blur-[140px] pointer-events-none"></div>
 
         {/* Scattered Brand Logos Background Wallpaper in high visibility */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0 opacity-[0.12]">
           <div className="absolute -top-10 -left-10 w-44 h-44 rotate-12 transition-transform duration-1000 hover:rotate-45">
-            <img src={logoUrl} alt="" className="w-full h-full object-contain rounded-full shadow-2xl border-4 border-purple-500/20" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+            <img src={logoUrl} alt="" className="w-full h-full object-contain rounded-full shadow-2xl border-4 border-emerald-500/20" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
           </div>
           <div className="absolute -bottom-10 -right-10 w-52 h-52 -rotate-12 transition-transform duration-1000 hover:-rotate-45">
             <img src={logoUrl} alt="" className="w-full h-full object-contain rounded-full shadow-2xl border-4 border-emerald-500/20" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
@@ -752,8 +880,8 @@ export default function App() {
         <div className="max-w-5xl mx-auto relative z-10">
           
           <div className="text-center mb-10 sm:mb-16 animate-fade-in-up">
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#A855F7] bg-purple-950/70 px-3.5 py-1.5 rounded-full border-2 border-purple-500/40 mb-3 inline-flex items-center gap-1.5 shadow-lg shadow-purple-500/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping"></span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/70 px-3.5 py-1.5 rounded-full border-2 border-emerald-500/40 mb-3 inline-flex items-center gap-1.5 shadow-lg shadow-emerald-500/10">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
               🌿 EXCLUSIVO MÉTODO MANJARO NATURAL
             </span>
             <h2 className="text-xl sm:text-3.5xl md:text-4.5xl font-black uppercase tracking-tight text-white mb-2 sm:mb-3">
@@ -765,14 +893,14 @@ export default function App() {
           </div>
 
           {/* 🏆 MASTER BRAND AUTHORITY BANNER (High Visibility Trust Factor) */}
-          <div className="bg-gradient-to-r from-zinc-900 via-zinc-900 to-purple-950/30 rounded-2xl sm:rounded-3xl border-2 border-purple-500/40 p-4 sm:p-6 md:p-8 mb-8 sm:mb-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center gap-4 sm:gap-6 md:gap-8">
+          <div className="bg-gradient-to-r from-zinc-900 via-zinc-900 to-emerald-950/30 rounded-2xl sm:rounded-3xl border-2 border-emerald-500/40 p-4 sm:p-6 md:p-8 mb-8 sm:mb-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center gap-4 sm:gap-6 md:gap-8">
             
             {/* Ambient inner glow */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
             
             {/* Glowing Golden-Laurel Circular Seal of the Brand Logo */}
             <div className="relative flex-shrink-0">
-              <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-yellow-500 via-purple-500 to-purple-800 animate-spin-slow">
+              <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-yellow-500 via-emerald-500 to-teal-800 animate-spin-slow">
                 <div className="w-full h-full rounded-full bg-slate-950 p-1">
                   <img 
                     src={logoUrl} 
@@ -805,10 +933,10 @@ export default function App() {
           <div className="grid grid-cols-3 gap-1.5 sm:gap-6">
             
             {/* Seal 1 */}
-            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-purple-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
+            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-emerald-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
               <div className="relative">
                 {/* Visual Ring around custom embedded logo */}
-                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-lg shadow-purple-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-emerald-600 to-teal-600 shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
                     <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
                   </div>
@@ -828,7 +956,7 @@ export default function App() {
             </div>
 
             {/* Seal 2 */}
-            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-purple-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
+            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-emerald-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
               <div className="relative">
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-yellow-500 to-orange-500 shadow-lg shadow-yellow-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
@@ -851,21 +979,21 @@ export default function App() {
             </div>
 
             {/* Seal 3 */}
-            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-purple-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
+            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-emerald-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
               <div className="relative">
                 {/* Visual Ring around custom embedded logo */}
-                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-teal-600 to-emerald-500 shadow-lg shadow-teal-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
                     <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
-                <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-lg border border-zinc-950 select-none">
-                  <Lock className="w-2.5 h-2.5 sm:w-4 sm:h-4 bg-blue-500" />
+                <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg border border-zinc-950 select-none">
+                  <Lock className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
                 </div>
               </div>
               <div>
-                <span className="text-[6px] sm:text-[9px] font-black uppercase text-blue-400 tracking-wider mb-0.5 block leading-none">Segurança Total SSL</span>
+                <span className="text-[6px] sm:text-[9px] font-black uppercase text-emerald-400 tracking-wider mb-0.5 block leading-none">Segurança Total SSL</span>
                 <h4 className="font-black text-white text-[9px] sm:text-base tracking-wide uppercase leading-tight">Compra Segura</h4>
                 <p className="text-slate-400 text-[8px] sm:text-xs mt-0.5 sm:mt-2 leading-normal sm:leading-relaxed">
                   Seus dados e pagamento estão 100% blindados.
@@ -874,7 +1002,7 @@ export default function App() {
             </div>
 
             {/* Seal 4 */}
-            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-purple-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
+            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-emerald-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
               <div className="relative">
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-amber-500 to-red-500 shadow-lg shadow-orange-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
@@ -897,21 +1025,21 @@ export default function App() {
             </div>
 
             {/* Seal 5 */}
-            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-purple-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
+            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-emerald-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
               <div className="relative">
                 {/* Visual Ring around custom embedded logo */}
-                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-pink-600 to-rose-500 shadow-lg shadow-pink-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-teal-600 to-emerald-500 shadow-lg shadow-teal-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
                     <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
-                <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-lg border border-zinc-950 select-none">
-                  <Heart className="w-2.5 h-2.5 sm:w-4 sm:h-4 bg-rose-500" />
+                <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg border border-zinc-950 select-none">
+                  <Heart className="w-2.5 h-2.5 sm:w-4 sm:h-4 bg-emerald-500" />
                 </div>
               </div>
               <div>
-                <span className="text-[6px] sm:text-[9px] font-black uppercase text-rose-400 tracking-wider mb-0.5 block leading-none">100% Puro</span>
+                <span className="text-[6px] sm:text-[9px] font-black uppercase text-emerald-400 tracking-wider mb-0.5 block leading-none">100% Puro</span>
                 <h4 className="font-black text-white text-[9px] sm:text-base tracking-wide uppercase leading-tight">Zero Química</h4>
                 <p className="text-slate-400 text-[8px] sm:text-xs mt-0.5 sm:mt-2 leading-normal sm:leading-relaxed">
                   Livre de efeitos colaterais ou remédios nocivos.
@@ -920,21 +1048,21 @@ export default function App() {
             </div>
 
             {/* Seal 6 */}
-            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-purple-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
+            <div className="bg-zinc-900/80 p-2 sm:p-6 rounded-xl sm:rounded-3xl border-2 border-slate-800/80 hover:border-emerald-500/60 flex flex-col items-center text-center space-y-1.5 sm:space-y-4 hover:-translate-y-1 transition-all duration-300 shadow-xl group">
               <div className="relative">
                 {/* Visual Ring around custom embedded logo */}
-                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-purple-500 to-pink-500 shadow-lg shadow-purple-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
                     <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
-                <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-purple-50 text-white flex items-center justify-center shadow-lg border border-zinc-950 select-none">
-                  <Sparkles className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+                <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-emerald-50 text-white flex items-center justify-center shadow-lg border border-zinc-950 select-none">
+                  <Sparkles className="w-2.5 h-2.5 sm:w-4 sm:h-4 text-emerald-600" />
                 </div>
               </div>
               <div>
-                <span className="text-[6px] sm:text-[9px] font-black uppercase text-purple-400 tracking-wider mb-0.5 block leading-none">Suporte Dedicado</span>
+                <span className="text-[6px] sm:text-[9px] font-black uppercase text-emerald-400 tracking-wider mb-0.5 block leading-none">Suporte Dedicado</span>
                 <h4 className="font-black text-white text-[9px] sm:text-base tracking-wide uppercase leading-tight">Canal VIP</h4>
                 <p className="text-slate-400 text-[8px] sm:text-xs mt-0.5 sm:mt-2 leading-normal sm:leading-relaxed">
                   Atendimento humanizado para guiar seu progresso por e-mail.
@@ -984,13 +1112,13 @@ export default function App() {
 
       {/* 📱 O QUE VOCÊ VAI RECEBER (DELIVERABLES BENTO GRID) */}
       <section id="deliverables-grid" className="content-auto py-8 sm:py-16 px-4 md:px-8 bg-slate-900 text-white relative">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-38 h-38 bg-purple-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-38 h-38 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-38 h-38 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-38 h-38 bg-teal-500/10 rounded-full blur-3xl"></div>
         
         <div className="max-w-4xl mx-auto">
           
           <div className="text-center mb-6 sm:mb-10">
-            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-purple-400 mb-1 block">
+            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-emerald-400 mb-1 block">
               ENTREGA DIGITAL IMEDIATA
             </span>
             <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
@@ -1003,13 +1131,13 @@ export default function App() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
             {content.deliverables.map((item) => (
-              <div key={item.id} id={`del-box-${item.id}`} className="bg-slate-950 p-2.5 sm:p-4 rounded-xl border border-slate-800/80 flex flex-col justify-between hover:border-purple-500/40 transition-all h-full gap-2">
+              <div key={item.id} id={`del-box-${item.id}`} className="bg-slate-950 p-2.5 sm:p-4 rounded-xl border border-slate-800/80 flex flex-col justify-between hover:border-emerald-500/40 transition-all h-full gap-2">
                 <div>
-                  <div className="p-1.5 rounded-lg bg-purple-950/40 text-purple-400 h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center shrink-0 font-bold border border-purple-500/10 mb-2">
-                    {item.icon === 'BookOpen' && <BookOpen className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-purple-400" />}
-                    {item.icon === 'Utensils' && <Activity className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-purple-400" />}
-                    {item.icon === 'Droplets' && <Check className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-purple-400" />}
-                    {item.icon === 'Users' && <Users className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-purple-400" />}
+                  <div className="p-1.5 rounded-lg bg-emerald-950/40 text-emerald-400 h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center shrink-0 font-bold border border-emerald-500/10 mb-2">
+                    {item.icon === 'BookOpen' && <BookOpen className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-400" />}
+                    {item.icon === 'Utensils' && <Activity className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-400" />}
+                    {item.icon === 'Droplets' && <Check className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-400" />}
+                    {item.icon === 'Users' && <Users className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-400" />}
                   </div>
                   <h3 className="text-white font-bold text-[11px] sm:text-sm leading-tight mb-1">{item.title}</h3>
                 </div>
@@ -1021,59 +1149,11 @@ export default function App() {
         </div>
       </section>
 
-      {/* 🎁 EXCLUSIVE BONUSES VALUE BUNDLE */}
-      <section id="bonus" className="content-auto py-8 sm:py-16 bg-slate-950 text-white px-4 md:px-8 border-b border-slate-900">
-        <div className="max-w-4xl mx-auto">
-          
-          <div className="text-center mb-6 sm:mb-10">
-            <div className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-yellow-400/10 rounded-full border border-yellow-400/20 text-yellow-500 text-[10px] sm:text-xs font-bold mb-2 uppercase tracking-wider">
-              <Gift className="w-3 h-3 text-yellow-500 animate-bounce" /> BÔNUS EXCLUSIVOS E 100% GRATUITOS
-            </div>
-            <h2 className="text-lg sm:text-2.5xl font-black text-white uppercase tracking-tight">
-              Se Inscreva Hoje e Leve +4 Super Bônus de Presente
-            </h2>
-            <p className="text-slate-400 text-[11px] sm:text-xs mt-1 max-w-2xl mx-auto">
-              Separamos 4 bônus especiais que acelerarão ainda mais seus resultados, fornecendo receitas, alongamentos e exercícios para você praticar de onde estiver.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
-            {content.bonuses.map((bonus, i) => (
-              <div 
-                key={bonus.id} 
-                id={`bonus-card-${bonus.id}`}
-                className="bg-slate-900 border border-slate-800/80 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between hover:border-purple-500/20 transition-all duration-300 h-full gap-2"
-              >
-                <div>
-                  <div className="inline-flex items-center justify-center h-5 w-8 sm:h-6 sm:w-12 bg-yellow-400/10 border border-yellow-400/20 text-yellow-400 rounded text-[9px] sm:text-[11px] font-black uppercase mb-2">
-                    {String(i + 1).padStart(2, '0')}
-                  </div>
-                  <h3 className="font-extrabold text-white text-[11px] sm:text-sm leading-tight mb-1">
-                    {bonus.title.replace("BÔNUS 0" + (i + 1) + ": ", "").replace("BÔNUS " + (i + 1) + ": ", "")}
-                  </h3>
-                  <p className="text-slate-400 text-[9.5px] sm:text-[11px] leading-snug mb-2">
-                    {bonus.description}
-                  </p>
-                </div>
-
-                <div className="bg-slate-950 py-1 sm:py-2 px-2 rounded-lg border border-slate-800 text-center mt-auto">
-                  <span className="text-[7.5px] sm:text-[9px] text-slate-500 line-through font-mono block leading-none">
-                    Valor: R$ {bonus.originalPrice.toFixed(2)}
-                  </span>
-                  <span className="text-emerald-400 font-black text-[9px] sm:text-xs uppercase tracking-wide block mt-1 leading-none">
-                    Hoje: GRÁTIS
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
 
       {/* 💳 CHECKOUT PRICE BOX (OFERTA IRRECUSÁVEL) & VALUE TABLE */}
       <section id="oferta" className="py-12 sm:py-24 px-4 md:px-8 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white relative border-y border-slate-900">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="max-w-4xl mx-auto relative z-10 space-y-8 sm:space-y-12">
           
@@ -1123,8 +1203,8 @@ export default function App() {
           </div>
 
           {/* Pricing Box Block Wrapper */}
-          <div className="bg-slate-950 border border-purple-500/25 rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 max-w-lg mx-auto shadow-2.5xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-purple-600 text-white font-extrabold text-[8px] sm:text-[10px] uppercase px-3 sm:px-4 py-1 sm:py-1.5 rounded-bl-xl tracking-wider shadow">
+          <div className="bg-slate-950 border border-emerald-500/25 rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 max-w-lg mx-auto shadow-2.5xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-emerald-600 text-white font-extrabold text-[8px] sm:text-[10px] uppercase px-3 sm:px-4 py-1 sm:py-1.5 rounded-bl-xl tracking-wider shadow">
               DESTAQUE DE HOJE
             </div>
             
@@ -1135,18 +1215,18 @@ export default function App() {
                 <span className="text-white line-through decoration-red-600 decoration-2 text-xs sm:text-sm font-mono tracking-tight font-extrabold">De R$ 89,90</span>
                 <span className="text-red-500 text-[10px] sm:text-xs font-bold uppercase mt-1 tracking-wider">HOJE APENAS</span>
                 <div className="flex items-baseline justify-center mt-1">
-                  <span className="text-sm sm:text-lg font-bold text-purple-400">R$</span>
+                  <span className="text-sm sm:text-lg font-bold text-emerald-400">R$</span>
                   <span className="text-5xl sm:text-6xl font-black text-white tracking-tight">19</span>
                   <span className="text-xl sm:text-2xl font-black text-white">,90</span>
                 </div>
-                <span className="text-purple-400 text-[10px] sm:text-xs font-mono font-bold mt-2 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20 block">
+                <span className="text-emerald-400 text-[10px] sm:text-xs font-mono font-bold mt-2 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 block">
                   Ou parcelado em até 4x de R$ 5,77 no cartão
                 </span>
               </div>
 
               {/* 24-hr Countdown digits for bottom pricing block */}
-              <div className="bg-slate-950/90 p-3 sm:p-4 rounded-2xl border border-purple-500/15 max-w-sm mx-auto my-2 sm:my-3 text-center">
-                <p className="text-[9px] sm:text-[10px] font-mono text-purple-300 tracking-wider font-extrabold uppercase mb-1.5 sm:mb-2">⚡ ESSA OFERTA PROMOCIONAL SE ENCERRA EM:</p>
+              <div className="bg-slate-950/90 p-3 sm:p-4 rounded-2xl border border-emerald-500/15 max-w-sm mx-auto my-2 sm:my-3 text-center">
+                <p className="text-[9px] sm:text-[10px] font-mono text-emerald-300 tracking-wider font-extrabold uppercase mb-1.5 sm:mb-2">⚡ ESSA OFERTA PROMOCIONAL SE ENCERRA EM:</p>
                 <div className="my-1">
                   <OfferCountdownCard />
                 </div>
@@ -1155,23 +1235,23 @@ export default function App() {
               {/* Guarantees checklist */}
               <ul className="text-left space-y-2 sm:space-y-3.5 text-slate-300 text-[11px] sm:text-xs pt-4 sm:pt-5 border-t border-slate-900/80 mx-auto max-w-xs leading-relaxed">
                 <li className="flex items-center gap-1.5 sm:gap-2">
-                  <Check className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" /> 
+                  <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
                   <span><strong>Acesso imediato</strong> e vitalício no seu e-mail</span>
                 </li>
                 <li className="flex items-center gap-1.5 sm:gap-2">
-                  <Check className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" /> 
+                  <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
                   <span>PDF adaptado para ver no celular e computador</span>
                 </li>
                 <li className="flex items-center gap-1.5 sm:gap-2">
-                  <Check className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" /> 
+                  <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
                   <span>Todos os <strong>4 bônus especiais</strong> inclusos</span>
                 </li>
                 <li className="flex items-center gap-1.5 sm:gap-2">
-                  <Check className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" /> 
+                  <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
                   <span>Garantia de reembolso sem risco por 7 dias</span>
                 </li>
                 <li className="flex items-center gap-1.5 sm:gap-2">
-                  <Check className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" /> 
+                  <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
                   <span><strong>Pagamento único</strong> (sem cobranças futuras)</span>
                 </li>
               </ul>
@@ -1184,7 +1264,7 @@ export default function App() {
                   onClick={handleCheckoutClick}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 sm:py-4.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base md:text-lg rounded-xl sm:rounded-2xl flex items-center justify-center gap-2 shadow-2xl transition-all hover:scale-103 duration-150 active:scale-95 uppercase tracking-wide animate-pulse-purple border border-purple-400/40 relative overflow-hidden group cursor-pointer"
+                  className="w-full py-3.5 sm:py-4.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base md:text-lg rounded-xl sm:rounded-2xl flex items-center justify-center gap-2 shadow-2xl transition-all hover:scale-103 duration-150 active:scale-95 uppercase tracking-wide animate-pulse-emerald border border-emerald-400/40 relative overflow-hidden group cursor-pointer"
                 >
                   <Lock className="w-4 h-4 sm:w-5 sm:h-5 fill-current mr-1 flex-shrink-0" />
                   <span>QUERO COMEÇAR AGORA COM DESCONTO</span>
@@ -1196,7 +1276,7 @@ export default function App() {
                   <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">
                     <QrCode className="w-3 h-3" /> Pix Imediato
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-bold text-indigo-300 bg-indigo-950/60 border border-indigo-500/30 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-bold text-teal-300 bg-teal-950/60 border border-teal-500/30 px-2 py-0.5 rounded-full">
                     <CreditCard className="w-3 h-3" /> Cartão até 4x
                   </span>
                   <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-bold text-yellow-300 bg-yellow-950/60 border border-yellow-500/30 px-2 py-0.5 rounded-full">
@@ -1213,11 +1293,11 @@ export default function App() {
 
           {/* Secure credentials badge */}
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-[10px] sm:text-xs text-slate-400 pt-2 sm:pt-3">
-            <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-purple-400" /> Aprovação Automática no Pix e Cartão</span>
+            <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Aprovação Automática no Pix e Cartão</span>
             <span>•</span>
-            <span className="flex items-center gap-1.5"><Award className="w-3.5 h-3.5 text-purple-400" /> 7 Dias de Garantia Protegida</span>
+            <span className="flex items-center gap-1.5"><Award className="w-3.5 h-3.5 text-emerald-400" /> 7 Dias de Garantia Protegida</span>
             <span>•</span>
-            <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-purple-400" /> Suporte VIP</span>
+            <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Suporte VIP</span>
           </div>
 
         </div>
@@ -1229,8 +1309,8 @@ export default function App() {
           
           {/* Large badge representation */}
           <div className="relative flex-shrink-0 animate-fade-in-up">
-            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-purple-50 border border-purple-200 flex flex-col items-center justify-center">
-              <span className="text-3xl sm:text-5xl font-black text-purple-600">7</span>
+            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-emerald-50 border border-emerald-200 flex flex-col items-center justify-center">
+              <span className="text-3xl sm:text-5xl font-black text-emerald-600">7</span>
               <span className="text-[8px] sm:text-[9px] font-extrabold uppercase text-slate-500 tracking-wider">Dias</span>
             </div>
             <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-yellow-400 text-slate-950 text-[8px] sm:text-[9px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide shadow-md whitespace-nowrap">
@@ -1258,7 +1338,7 @@ export default function App() {
       {/* ❓ COLLAPSIBLE FAQ ACCORDION BOX */}
       <section id="faq" className="content-auto py-8 sm:py-16 bg-slate-50 px-4 md:px-8 border-t border-slate-250/20">
         <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-10">
-          <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-purple-600 mb-1 block">
+          <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-emerald-600 mb-1 block">
             DÚVIDAS COMUNS
           </span>
           <h2 className="text-lg sm:text-2xl font-black text-slate-900 uppercase tracking-tight">
@@ -1274,11 +1354,11 @@ export default function App() {
 
       {/* 💫 SEÇÃO FINAL DE FECHAMENTO */}
       <section id="fechamento-final" className="content-auto py-12 sm:py-24 bg-gradient-to-b from-slate-950 to-slate-900 text-white px-4 md:px-8 text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-purple-900/10 via-slate-950/40 to-slate-900 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-emerald-900/10 via-slate-950/40 to-slate-900 pointer-events-none"></div>
         <div className="max-w-3xl mx-auto space-y-6 sm:space-y-8 relative z-10">
           
           <div className="space-y-2">
-            <span className="text-purple-400 text-[10px] sm:text-xs font-black uppercase tracking-wider block">ÚLTIMA CHANCE EM PROMOÇÃO</span>
+            <span className="text-emerald-400 text-[10px] sm:text-xs font-black uppercase tracking-wider block">ÚLTIMA CHANCE EM PROMOÇÃO</span>
             <h2 className="text-xl sm:text-3.5xl md:text-4.5xl font-black uppercase tracking-tight font-sans">
               Sua Transformação Pode Começar Hoje
             </h2>
@@ -1290,7 +1370,7 @@ export default function App() {
           <div className="pt-2 sm:pt-4 flex flex-col items-center">
             <a
               href="#oferta"
-              className="w-full max-w-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base md:text-lg py-3.5 px-6 sm:py-5 sm:px-8 rounded-xl sm:rounded-2xl flex items-center justify-center gap-2 transition-transform shadow-xl hover:scale-105 active:scale-95 animate-pulse-purple uppercase tracking-wider"
+              className="w-full max-w-lg bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base md:text-lg py-3.5 px-6 sm:py-5 sm:px-8 rounded-xl sm:rounded-2xl flex items-center justify-center gap-2 transition-transform shadow-xl hover:scale-105 active:scale-95 animate-pulse-emerald uppercase tracking-wider"
             >
               QUERO GARANTIR MINHA VAGA AGORA
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
@@ -1360,6 +1440,9 @@ export default function App() {
         price={content.priceDiscounted}
         checkoutUrl={content.checkoutUrl || "https://pay.cakto.com.br/pm8j3dv_977099"}
       />
+
+      {/* 🔔 NOTIFICAÇÃO FLUTUANTE DE COMPRAS RECENTES */}
+      <RecentSaleNotification />
 
     </div>
   );

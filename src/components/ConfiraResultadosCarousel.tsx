@@ -123,7 +123,7 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
           {/* Left Arrow Button */}
           <button
             onClick={prevSlide}
-            className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-purple-600 text-white border border-slate-800 hover:border-purple-500 transition-all flex items-center justify-center shadow-xl active:scale-90 z-20"
+            className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-emerald-600 text-white border border-slate-800 hover:border-emerald-500 transition-all flex items-center justify-center shadow-xl active:scale-90 z-20 cursor-pointer"
             aria-label="Resultado anterior"
           >
             <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6" />
@@ -177,7 +177,7 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10 pointer-events-none z-5" />
                   
                   {/* Small indicator inside slot card */}
-                  <span className="absolute left-2.5 sm:left-3 bottom-2.5 sm:bottom-3 bg-purple-600/95 border border-purple-500/40 text-white font-extrabold text-[9px] uppercase px-2 py-0.5 rounded-md tracking-wider z-10 shadow-md">
+                  <span className="absolute left-2.5 sm:left-3 bottom-2.5 sm:bottom-3 bg-emerald-600/95 border border-emerald-500/40 text-white font-extrabold text-[9px] uppercase px-2 py-0.5 rounded-md tracking-wider z-10 shadow-md">
                     Caso {slot.originalIndex + 1}
                   </span>
 
@@ -193,7 +193,7 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
           {/* Right Arrow Button */}
           <button
             onClick={nextSlide}
-            className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-purple-600 text-white border border-slate-800 hover:border-purple-500 transition-all flex items-center justify-center shadow-xl active:scale-90 z-20"
+            className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-slate-900 hover:bg-emerald-600 text-white border border-slate-800 hover:border-emerald-500 transition-all flex items-center justify-center shadow-xl active:scale-90 z-20 cursor-pointer"
             aria-label="Próximo resultado"
           >
             <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6" />
@@ -207,7 +207,7 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
             <button
               key={idx}
               onClick={() => setCurrentIndex(idx)}
-              className={`h-2 transition-all rounded-full ${currentIndex === idx ? 'w-6 bg-purple-500 shadow-sm shadow-purple-500/50' : 'w-2 bg-slate-700 hover:bg-slate-600'}`}
+              className={`h-2 transition-all rounded-full cursor-pointer ${currentIndex === idx ? 'w-6 bg-emerald-500 shadow-sm shadow-emerald-500/50' : 'w-2 bg-slate-300 hover:bg-slate-400'}`}
               aria-label={`Ir para resultado ${idx + 1}`}
             />
           ))}

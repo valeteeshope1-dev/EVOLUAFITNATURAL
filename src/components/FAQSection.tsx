@@ -33,7 +33,7 @@ export const FAQSection: React.FC<FAQSectionProps> = React.memo(({ id, items }) 
               className="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
             >
               <span className="flex items-center gap-2 text-xs sm:text-sm text-slate-850 font-bold leading-snug">
-                <HelpCircle className="w-4 h-4 text-purple-600 flex-shrink-0" />
+                <HelpCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                 {item.question}
               </span>
               <div className="flex-shrink-0 p-0.5 bg-slate-100 rounded text-slate-500">

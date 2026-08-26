@@ -1,10 +1,18 @@
 import { LandingPageContent } from '../types';
+// @ts-ignore
+import bonusAlongamentoImg from '../assets/images/bonus_alongamento_box_1787705881946.jpg';
+// @ts-ignore
+import bonusReceitasImg from '../assets/images/bonus_receitas_box_1787705894377.jpg';
+// @ts-ignore
+import bonusTreinosCasaImg from '../assets/images/bonus_treinos_casa_box_1787705910747.jpg';
+// @ts-ignore
+import bonusTreinosGestantesImg from '../assets/images/bonus_treinos_gestantes_box_1787705924623.jpg';
 
 export const defaultLandingContent: LandingPageContent = {
-  notificationText: "🔥 OFERTA DE LANÇAMENTO: De R$89,90 por apenas R$19,90. Promoção por tempo limitado!",
+  notificationText: "OFERTA DE LANÇAMENTO • DE R$89,90 POR APENAS R$19,90",
   showNotification: true,
-  headlineHighlight: "🔥 OFERTA DE LANÇAMENTO",
-  headlineMain: "Perca Até 10kg em Apenas 25 Dias com um Método Natural Simples e Fácil de Seguir",
+  headlineHighlight: "PROTOCOLO NATURAL DE 25 DIAS",
+  headlineMain: "DESBLOQUEIE A QUEIMA NATURAL DE GORDURA EM 25 DIAS",
   subheadline: "Descubra o protocolo que está ajudando milhares de pessoas a reduzirem medidas, controlarem a fome e acelerarem seus resultados sem dietas extremas.",
   
   vslTitle: "Como o Método Manjaro Natural funciona para desinflamar e derreter gordura em 25 dias",
@@ -73,27 +81,31 @@ export const defaultLandingContent: LandingPageContent = {
   bonuses: [
     {
       id: "b-1",
-      title: "BÔNUS 01: Alongamento e Mobilidade",
-      description: "Receba um programa completo de alongamento e mobilidade corporal em vídeo aulas práticas para melhorar sua flexibilidade e postura de forma simples.",
-      originalPrice: 97.00
+      title: "Alongamento e Mobilidade",
+      description: "Guia completo de mobilidade e flexibilidade para acelerar seus resultados, aliviar dores e melhorar a postura de forma prática.",
+      originalPrice: 97.00,
+      coverImage: bonusAlongamentoImg
     },
     {
       id: "b-2",
-      title: "BÔNUS 02: 250 Receitas Low Carb",
-      description: "Mais de 250 receitas deliciosas, desde café da manhã até jantares e lanches saudáveis, para tornar sua jornada muito mais fácil, saborosa e livre de tédio.",
-      originalPrice: 147.00
+      title: "250 Receitas Low Carb",
+      description: "Receitas práticas, rápidas e saborosas para todas as refeições do seu dia, mantendo sua alimentação deliciosa e nutritiva.",
+      originalPrice: 147.00,
+      coverImage: bonusReceitasImg
     },
     {
       id: "b-3",
-      title: "BÔNUS 03: Treinos em Casa",
-      description: "Treinos rápidos, inteligentes e altamente eficientes para realizar em qualquer lugar na sala da sua casa, sem a necessidade de academia ou aparelhos.",
-      originalPrice: 97.00
+      title: "Treinos Rápidos em Casa",
+      description: "Protocolos de treinos eficientes de 15 minutos para queimar calorias sem sair de casa e sem necessidade de equipamentos.",
+      originalPrice: 97.00,
+      coverImage: bonusTreinosCasaImg
     },
     {
       id: "b-4",
-      title: "BÔNUS 04: Treinos Para Gestantes",
-      description: "Um programa especial com exercícios adaptados, leves e totalmente seguros, orientados para manter as futuras mamães ativas e saudáveis.",
-      originalPrice: 97.00
+      title: "Treinos Para Gestantes",
+      description: "Exercícios adaptados, leves e 100% seguros com foco em bem-estar, disposição e saúde para futuras mamães.",
+      originalPrice: 97.00,
+      coverImage: bonusTreinosGestantesImg
     }
   ],
   
@@ -200,7 +212,7 @@ export const defaultLandingContent: LandingPageContent = {
     }
   ],
 
-  primaryColor: 'purple',
+  primaryColor: 'emerald',
   resultsCarouselImages: [
     "https://i.ibb.co/FbDvJr2P/Chat-GPT-Image-18-de-jun-de-2026-22-09-38.png#emoji=%F0%9F%98%8A&x=50&y=18&size=50",
     "https://i.ibb.co/knnKD3F/Chat-GPT-Image-18-de-jun-de-2026-22-09-26.png#emoji=%F0%9F%98%8A&x=50&y=18&size=50",
