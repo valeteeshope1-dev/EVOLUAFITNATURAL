@@ -113,6 +113,8 @@ export const ReviewSection = React.memo(function ReviewSection({ id, defaultComm
             <img 
               src={comment.avatar} 
               alt={comment.author} 
+              loading="lazy"
+              decoding="async"
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-slate-100 flex-shrink-0"
               referrerPolicy="no-referrer"
             />
@@ -148,6 +150,8 @@ export const ReviewSection = React.memo(function ReviewSection({ id, defaultComm
                   <img 
                     src={reply.avatar} 
                     alt={reply.author} 
+                    loading="lazy"
+                    decoding="async"
                     className="w-6 h-6 sm:w-7 sm:h-7 rounded-full object-cover border border-slate-100 flex-shrink-0"
                     referrerPolicy="no-referrer"
                   />

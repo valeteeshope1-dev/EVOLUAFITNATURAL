@@ -22,19 +22,6 @@ export const TestimonialCarousel = React.memo(function TestimonialCarousel({ tes
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
 
-  // Pre-load testimonial images on mount
-  useEffect(() => {
-    if (testimonials && testimonials.length > 0) {
-      testimonials.forEach((t) => {
-        const url = t.imageUrl || (t as any).beforeImage;
-        if (url) {
-          const img = new Image();
-          img.src = url;
-        }
-      });
-    }
-  }, [testimonials]);
-
   // Monitor the scroll position to update active index indicator dots dynamically
   const handleScroll = () => {
     if (!containerRef.current) return;

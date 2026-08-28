@@ -13,13 +13,11 @@ export const MultiDeviceMockup = React.memo(function MultiDeviceMockup({ imageUr
 
   return (
     <div 
-      className="w-full py-20 relative overflow-hidden border-b border-slate-950 bg-cover bg-center select-none"
-      style={{ backgroundImage: `url(${displayImage})` }}
+      className="w-full py-20 relative overflow-hidden border-b border-slate-950 bg-gradient-to-b from-slate-950 via-zinc-950 to-slate-950 select-none"
     >
       {/* Premium dark glass overlay with radial atmospheric gradient */}
-      <div className="absolute inset-0 bg-slate-950/93 backdrop-blur-[4px] z-0"></div>
-      <div className="absolute inset-0 bg-gradient-to-tr from-emerald-950/40 via-slate-950/60 to-teal-950/30 z-0"></div>
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/5 to-transparent z-0"></div>
+      <div className="absolute inset-0 bg-gradient-to-tr from-emerald-950/40 via-slate-950/60 to-teal-950/30 z-0 pointer-events-none"></div>
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/5 to-transparent z-0 pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
         

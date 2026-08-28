@@ -50,72 +50,47 @@ export const WelcomeOfferModal: React.FC<WelcomeOfferModalProps> = ({
     return () => clearInterval(updateInterval);
   }, [totalSelected]);
 
-  // Launch celebratory confetti upon mounting
+  // Launch celebratory confetti shortly after 'Você foi selecionado' appears on screen
   useEffect(() => {
-    // 1. Immediate Center & Side Explosions
-    try {
-      confetti({
-        particleCount: 80,
-        spread: 100,
-        origin: { y: 0.6 },
-        zIndex: 999999,
-        colors: ["#10b981", "#059669", "#34d399", "#fbbf24", "#f59e0b", "#3b82f6"],
-      });
-
-      confetti({
-        particleCount: 50,
-        angle: 60,
-        spread: 70,
-        origin: { x: 0.1, y: 0.5 },
-        zIndex: 999999,
-        colors: ["#10b981", "#34d399", "#fbbf24", "#f59e0b"],
-      });
-
-      confetti({
-        particleCount: 50,
-        angle: 120,
-        spread: 70,
-        origin: { x: 0.9, y: 0.5 },
-        zIndex: 999999,
-        colors: ["#10b981", "#34d399", "#fbbf24", "#f59e0b"],
-      });
-    } catch {
-      // ignore
-    }
-
-    // 2. Sustained celebratory shower for ~2.5 seconds
-    const duration = 2500;
-    const end = Date.now() + duration;
-
-    const frame = () => {
+    // Delay launch by 800ms so the modal and selection text appear smoothly first without any initial freeze
+    const timer = setTimeout(() => {
       try {
         confetti({
-          particleCount: 4,
-          angle: 60,
-          spread: 60,
-          origin: { x: 0.1, y: 0.4 },
+          particleCount: 75,
+          spread: 85,
+          origin: { y: 0.6 },
           zIndex: 999999,
-          colors: ["#10b981", "#059669", "#34d399", "#fbbf24", "#f59e0b", "#2563eb"],
-        });
-        confetti({
-          particleCount: 4,
-          angle: 120,
-          spread: 60,
-          origin: { x: 0.9, y: 0.4 },
-          zIndex: 999999,
-          colors: ["#10b981", "#059669", "#34d399", "#fbbf24", "#f59e0b", "#2563eb"],
+          colors: ["#10b981", "#059669", "#34d399", "#fbbf24", "#f59e0b", "#3b82f6"],
         });
 
-        if (Date.now() < end) {
-          requestAnimationFrame(frame);
-        }
+        setTimeout(() => {
+          try {
+            confetti({
+              particleCount: 40,
+              angle: 60,
+              spread: 60,
+              origin: { x: 0.15, y: 0.55 },
+              zIndex: 999999,
+              colors: ["#10b981", "#34d399", "#fbbf24"],
+            });
+            confetti({
+              particleCount: 40,
+              angle: 120,
+              spread: 60,
+              origin: { x: 0.85, y: 0.55 },
+              zIndex: 999999,
+              colors: ["#10b981", "#34d399", "#fbbf24"],
+            });
+          } catch {
+            // ignore
+          }
+        }, 300);
       } catch {
         // ignore
       }
-    };
+    }, 800);
 
-    const animId = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(animId);
+    return () => clearTimeout(timer);
   }, []);
 
   // Countdown timer

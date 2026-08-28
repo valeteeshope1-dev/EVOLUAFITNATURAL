@@ -129,22 +129,6 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  // 🚀 Proactively preload all key landing page images into the browser cache
-  useEffect(() => {
-    const urlsToPreload: string[] = [
-      logoUrl,
-      'https://i.ibb.co/5gBC2xhM/IMG2SITE.png',
-      'https://i.ibb.co/tMwgqx7q/watsconv.png',
-      ...(content.resultsCarouselImages || []).map(img => parseUrlAndEmoji(img).baseUrl),
-      ...(content.testimonials || []).map(t => t.imageUrl || (t as any).beforeImage)
-    ].filter(Boolean);
-
-    urlsToPreload.forEach(url => {
-      const img = new Image();
-      img.src = url;
-    });
-  }, [content.resultsCarouselImages, content.testimonials]);
-
   // Save changes to localStorage
   const handleContentChange = useCallback((updated: LandingPageContent) => {
     setContent(updated);
@@ -946,6 +930,8 @@ export default function App() {
                     src={logoUrl} 
                     alt="Logo Manjaro Oficial" 
                     className="w-full h-full object-cover rounded-full select-none"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer" 
                   />
                 </div>
@@ -978,7 +964,7 @@ export default function App() {
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-emerald-600 to-teal-600 shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
-                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
+                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
@@ -1001,7 +987,7 @@ export default function App() {
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-yellow-500 to-orange-500 shadow-lg shadow-yellow-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
-                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
+                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
@@ -1024,7 +1010,7 @@ export default function App() {
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-teal-600 to-emerald-500 shadow-lg shadow-teal-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
-                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
+                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
@@ -1047,7 +1033,7 @@ export default function App() {
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-amber-500 to-red-500 shadow-lg shadow-orange-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
-                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
+                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
@@ -1070,7 +1056,7 @@ export default function App() {
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-teal-600 to-emerald-500 shadow-lg shadow-teal-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
-                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
+                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}
@@ -1093,7 +1079,7 @@ export default function App() {
                 {/* Visual Ring around custom embedded logo */}
                 <div className="w-9 h-9 sm:w-20 sm:h-20 rounded-full p-0.5 sm:p-1 bg-gradient-to-tr from-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
                   <div className="w-full h-full rounded-full bg-zinc-950 p-0.5 relative overflow-hidden">
-                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" referrerPolicy="no-referrer" />
+                    <img src={logoUrl} alt="" className="w-full h-full object-cover rounded-full" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                   </div>
                 </div>
                 {/* Tiny Floating Badge Icon */}

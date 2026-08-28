@@ -47,22 +47,6 @@ export const ConfiraResultadosCarousel = React.memo(function ConfiraResultadosCa
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
-  // 🚀 Proactive background preload of ALL carousel images on mount (both fast WebP CDN and raw URL)
-  useEffect(() => {
-    if (images && images.length > 0) {
-      images.forEach((imgUrl) => {
-        const { baseUrl } = parseUrlAndEmoji(imgUrl);
-        if (baseUrl) {
-          const fastUrl = getFastCdnImageUrl(baseUrl, 640);
-          const img1 = new Image();
-          img1.src = fastUrl;
-          const img2 = new Image();
-          img2.src = baseUrl;
-        }
-      });
-    }
-  }, [images]);
-
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };

@@ -21,6 +21,8 @@ export const BonusCardMockup: React.FC<BonusCardMockupProps> = ({ bonus, index }
           <img 
             src={bonus.coverImage} 
             alt={`Livro ${cleanTitle}`}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-full max-h-[210px] sm:max-h-[240px] object-contain drop-shadow-xl transform group-hover:scale-105 group-hover:-rotate-1 transition-all duration-300"
           />
