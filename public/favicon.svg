@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#009b4d" />
+      <stop offset="100%" stop-color="#023826" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80" />
+      <stop offset="50%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="250" cy="250" r="240" fill="#ffffff" stroke="#009b4d" stroke-width="4" />
+  
+  <!-- Outer Decorative Arcs -->
+  <path d="M 90 200 A 190 190 0 0 1 410 200" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" />
+  <path d="M 60 290 A 200 200 0 0 0 440 290" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Top Leaves Graphic -->
+  <g transform="translate(250, 120)">
+    <!-- Right Leaf -->
+    <path d="M 0 0 C 30 -60 70 -50 70 0 C 70 40 20 45 0 35 Z" fill="url(#leafGrad)" />
+    <!-- Left Leaf -->
+    <path d="M 0 10 C -40 -30 -65 -15 -60 25 C -55 50 -15 45 0 35 Z" fill="#009b4d" />
+    <!-- Center Veins -->
+    <path d="M 0 35 Q 25 -10 55 -30" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+    <path d="M 0 35 Q -25 0 -45 5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+    <!-- Blue Dynamic Swoosh below leaves -->
+    <path d="M -70 45 Q 0 65 80 40 Q 20 52 -60 48 Z" fill="url(#blueGrad)" />
+  </g>
+
+  <!-- Subtitle Top: MÉTODO -->
+  <g transform="translate(250, 205)">
+    <line x1="-120" y1="-5" x2="-65" y2="-5" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+    <text x="0" y="0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="#2563eb" letter-spacing="6" text-anchor="middle">MÉTODO</text>
+    <line x1="65" y1="-5" x2="120" y2="-5" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Main Brand Name: MANJARO / EVOLUA FIT -->
+  <text x="250" y="275" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="64" font-weight="900" fill="#033826" letter-spacing="2" text-anchor="middle">
+    MANJARO
+  </text>
+  
+  <!-- Script Natural Text -->
+  <g transform="translate(250, 345)">
+    <text x="0" y="0" font-family="'Brush Script MT', 'Segoe Script', 'Great Vibes', cursive, sans-serif" font-size="78" font-weight="bold" fill="#16a34a" text-anchor="middle" font-style="italic">
+      Natural
+    </text>
+    <!-- Little leaf on script 'l' -->
+    <path d="M 125 -30 C 145 -45 155 -35 150 -15 C 145 -5 130 -10 125 -15 Z" fill="#16a34a" />
+  </g>
+
+  <!-- Badge Bottom: — 25 DIAS — -->
+  <g transform="translate(250, 390)">
+    <line x1="-90" y1="-6" x2="-60" y2="-6" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+    <text x="0" y="0" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="900" fill="#2563eb" letter-spacing="3" text-anchor="middle">25 DIAS</text>
+    <line x1="60" y1="-6" x2="90" y2="-6" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+    
+    <!-- Small Bottom Blue Leaves -->
+    <g transform="translate(0, 22) scale(0.65)">
+      <path d="M 0 0 C 20 -25 35 -15 30 10 C 25 25 5 20 0 10 Z" fill="#2563eb" />
+      <path d="M 0 0 C -20 -25 -35 -15 -30 10 C -25 25 -5 20 0 10 Z" fill="#2563eb" />
+    </g>
+  </g>
+
+  <!-- Bottom Arch Slogan Text -->
+  <path id="textArc" d="M 85 360 A 185 185 0 0 0 415 360" fill="none" />
+  <text font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12.5" font-weight="900" fill="#033826" letter-spacing="3">
+    <textPath href="#textArc" startOffset="50%" text-anchor="middle">
+      HÁBITOS NATURAIS • RESULTADOS REAIS
+    </textPath>
+  </text>
+</svg>

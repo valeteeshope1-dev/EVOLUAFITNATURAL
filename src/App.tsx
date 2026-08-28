@@ -16,6 +16,7 @@ import SmartImage from './components/SmartImage';
 import CaktoCheckoutModal from './components/CaktoCheckoutModal';
 import { BonusCardMockup } from './components/BonusCardMockup';
 import RecentSaleNotification from './components/RecentSaleNotification';
+import { WelcomeOfferModal } from './components/WelcomeOfferModal';
 import { getFastCdnImageUrl } from './utils/imageOptimizer';
 
 // @ts-ignore
@@ -381,8 +382,20 @@ export default function App() {
 
         <div className="max-w-4xl mx-auto relative z-10">
           
-          {/* Real-time page viewers badge - Aligned Right */}
-          <div className="flex justify-end mb-6">
+          {/* Header Brand Bar: Logo EvoluaFit + Live Viewers Badge */}
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <div className="flex items-center gap-2.5 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-emerald-200/80 shadow-xs">
+              <img 
+                src="/logo.svg" 
+                alt="Logo EvoluaFit" 
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-emerald-400/50 shadow-xs" 
+                referrerPolicy="no-referrer"
+              />
+              <span className="text-sm sm:text-base font-black tracking-tight text-emerald-950 font-sans">
+                Evolua<span className="text-emerald-600">Fit</span>
+              </span>
+            </div>
+
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-slate-900 border border-emerald-500/30 rounded-full shadow-inner">
               {/* Pulsing online indicator dot */}
               <span className="relative flex h-2 w-2">
@@ -492,7 +505,7 @@ export default function App() {
                   De R$ {content.bonuses.reduce((acc, b) => acc + b.originalPrice, 0).toFixed(2).replace('.', ',')}
                 </p>
                 <p className="text-[#009b4d] font-black text-2xl sm:text-4xl uppercase tracking-tight">
-                  Hoje por GRÁTIS
+                  HOJE: 100% GRÁTIS
                 </p>
               </div>
 
@@ -1194,6 +1207,27 @@ export default function App() {
             </p>
           </div>
 
+          {/* 🌟 BANNER DE CONDIÇÃO ESPECIAL ATIVADA */}
+          <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 border-2 border-emerald-400/90 rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-center max-w-2xl mx-auto shadow-2xl relative overflow-hidden">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500 text-slate-950 font-black text-[9px] sm:text-[10px] uppercase rounded-full tracking-wider mb-2 shadow-sm">
+              <Sparkles className="w-3 h-3 fill-slate-950" />
+              CONDIÇÃO ESPECIAL ATIVADA COM SUCESSO
+            </div>
+            <h3 className="text-base sm:text-xl md:text-2xl font-black text-white uppercase tracking-tight flex items-center justify-center gap-2">
+              <span>📲 Aplicativo Evolua Fit Liberado</span>
+            </h3>
+            <p className="text-slate-200 text-xs sm:text-sm mt-1.5 max-w-lg mx-auto">
+              Você garantiu a versão oficial <strong className="text-emerald-300 font-bold">SEM MENSALIDADES</strong>:
+            </p>
+            <div className="mt-2.5 inline-flex items-center gap-2 bg-slate-950/80 border border-emerald-400/50 px-4 py-1.5 rounded-xl">
+              <span className="text-slate-400 line-through text-xs sm:text-sm font-mono font-bold">De R$ 39,90</span>
+              <span className="text-emerald-400 font-black text-sm sm:text-base font-mono">➜ R$ 0,00 (100% GRATUITO)</span>
+            </div>
+            <p className="text-[10px] sm:text-xs text-emerald-400/90 mt-2 font-medium">
+              ⚡ Acesso vitalício e sem cobranças mensais já incluso no seu pacote promocional!
+            </p>
+          </div>
+
           {/* TABLE OF VALUE (SEÇÃO OFERTA REQUISITADA) */}
           <div className="bg-slate-950 border border-slate-800/80 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 max-w-2xl mx-auto shadow-2xl relative">
             <h3 className="text-xs sm:text-sm font-extrabold uppercase text-slate-400 border-b border-slate-800/80 pb-3 mb-3 sm:mb-4 tracking-wider text-center">
@@ -1205,6 +1239,19 @@ export default function App() {
                 <span>📘 Método Manjaro Natural 25 Dias</span>
                 <span className="font-mono text-slate-400">R$ 197,00</span>
               </div>
+
+              {/* 📲 App Evolua Fit Liberado Gratuito */}
+              <div className="flex justify-between items-center text-emerald-300 bg-emerald-950/50 p-2.5 rounded-xl border border-emerald-500/40">
+                <div className="flex items-center gap-1.5 font-bold">
+                  <span>📲 Aplicativo Evolua Fit (Sem Mensalidades)</span>
+                  <span className="text-[8px] sm:text-[9px] bg-emerald-500 text-slate-950 font-black px-1.5 py-0.5 rounded uppercase">Especial</span>
+                </div>
+                <div className="text-right">
+                  <span className="font-mono text-slate-400 line-through text-[10px] sm:text-xs mr-2">R$ 39,90</span>
+                  <span className="font-mono font-black text-emerald-400 text-xs sm:text-sm">GRATUITO</span>
+                </div>
+              </div>
+
               <div className="flex justify-between items-center text-slate-200">
                 <span>🧘 Bônus 01: Alongamento e Mobilidade</span>
                 <span className="font-mono text-slate-400">R$ 97,00</span>
@@ -1224,7 +1271,7 @@ export default function App() {
               
               <div className="flex justify-between items-center pt-3 sm:pt-4 border-t border-slate-800 text-slate-100 font-extrabold">
                 <span className="text-slate-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">SOMA TOTAL DE VALOR NORMAL</span>
-                <span className="font-mono text-slate-450 line-through decoration-red-600 decoration-2 text-sm sm:text-base">R$ 635,00</span>
+                <span className="font-mono text-slate-450 line-through decoration-red-600 decoration-2 text-sm sm:text-base">R$ 674,90</span>
               </div>
             </div>
           </div>
@@ -1236,7 +1283,7 @@ export default function App() {
             </div>
             
             <div className="text-center space-y-4 sm:space-y-5">
-              <span className="text-slate-400 text-[10px] sm:text-xs uppercase tracking-widest font-extrabold">MÉTODO MANJARO NATURAL + 4 BÔNUS</span>
+              <span className="text-slate-400 text-[10px] sm:text-xs uppercase tracking-widest font-extrabold">MÉTODO MANJARO + 4 BÔNUS + APP EVOLUA FIT</span>
               
               <div className="flex flex-col items-center justify-center py-1 sm:py-2">
                 <span className="text-white line-through decoration-red-600 decoration-2 text-xs sm:text-sm font-mono tracking-tight font-extrabold">De R$ 89,90</span>
@@ -1251,6 +1298,17 @@ export default function App() {
                 </span>
               </div>
 
+              {/* Special Condition Unlocked Mini Box inside Pricing */}
+              <div className="bg-emerald-950/70 border border-emerald-500/40 rounded-2xl p-3 text-center">
+                <span className="text-[10px] sm:text-[11px] font-black uppercase text-emerald-400 flex items-center justify-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                  APP EVOLUA FIT LIBERADO SEM MENSALIDADES
+                </span>
+                <p className="text-[11px] text-slate-300 mt-1">
+                  Valor de <span className="line-through text-slate-400 font-mono">R$ 39,90</span> por <strong className="text-emerald-300 font-black">R$ 0,00 (Gratuito)</strong> pela condição especial.
+                </p>
+              </div>
+
               {/* 24-hr Countdown digits for bottom pricing block */}
               <div className="bg-slate-950/90 p-3 sm:p-4 rounded-2xl border border-emerald-500/15 max-w-sm mx-auto my-2 sm:my-3 text-center">
                 <p className="text-[9px] sm:text-[10px] font-mono text-emerald-300 tracking-wider font-extrabold uppercase mb-1.5 sm:mb-2">⚡ ESSA OFERTA PROMOCIONAL SE ENCERRA EM:</p>
@@ -1261,6 +1319,10 @@ export default function App() {
 
               {/* Guarantees checklist */}
               <ul className="text-left space-y-2 sm:space-y-3.5 text-slate-300 text-[11px] sm:text-xs pt-4 sm:pt-5 border-t border-slate-900/80 mx-auto max-w-xs leading-relaxed">
+                <li className="flex items-center gap-1.5 sm:gap-2">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
+                  <span><strong>Aplicativo Evolua Fit</strong> liberado 100% gratuito (sem mensalidades)</span>
+                </li>
                 <li className="flex items-center gap-1.5 sm:gap-2">
                   <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
                   <span><strong>Acesso imediato</strong> e vitalício no seu e-mail</span>
@@ -1279,7 +1341,7 @@ export default function App() {
                 </li>
                 <li className="flex items-center gap-1.5 sm:gap-2">
                   <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> 
-                  <span><strong>Pagamento único</strong> (sem cobranças futuras)</span>
+                  <span><strong>Pagamento único</strong> (sem cobranças futuras ou mensalidades)</span>
                 </li>
               </ul>
 
@@ -1415,19 +1477,24 @@ export default function App() {
       <footer id="colophon" className="bg-slate-950 text-slate-500 py-10 sm:py-16 px-4 md:px-8 text-[11px] sm:text-xs border-t border-slate-900">
         <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 flex flex-col items-center">
           
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-slate-800 bg-white flex items-center justify-center shadow-lg mb-1 sm:mb-2">
-            <img 
-              src={logoUrl} 
-              alt="Logo Método Manjaro Natural" 
-              className="w-full h-full object-cover scale-[1.05]"
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-            />
+          <div className="flex flex-col items-center gap-2 mb-1 sm:mb-2">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-emerald-500/30 bg-white flex items-center justify-center shadow-lg p-0.5">
+              <img 
+                src="/logo.svg" 
+                alt="Logo EvoluaFit" 
+                className="w-full h-full object-contain"
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <span className="text-base sm:text-lg font-black tracking-tight text-white font-sans">
+              Evolua<span className="text-emerald-400">Fit</span>
+            </span>
           </div>
 
           <p className="font-bold text-slate-300">
-            {content.productName} • Todos os direitos reservados {new Date().getFullYear()}
+            EvoluaFit • Todos os direitos reservados {new Date().getFullYear()}
           </p>
           
           <p className="max-w-3xl mx-auto leading-relaxed text-slate-600/85 text-[10px] sm:text-[11px]">
@@ -1470,6 +1537,9 @@ export default function App() {
 
       {/* 🔔 NOTIFICAÇÃO FLUTUANTE DE COMPRAS RECENTES */}
       <RecentSaleNotification />
+
+      {/* 🎉 TELA INICIAL DE ENTRADA / MODAL DE CONDIÇÃO ESPECIAL */}
+      <WelcomeOfferModal productName={content.productName || "Método Evolua Fit"} />
 
     </div>
   );
